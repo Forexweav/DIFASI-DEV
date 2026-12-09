@@ -15,6 +15,7 @@
 
 <p>
   <a href="https://github.com/Forexweav/DIFASI-DEV"><img src="https://img.shields.io/badge/GitHub-Forexweav%2FDIFASI--DEV-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+  <a href="https://whatsapp.com/channel/0029Vb9cYneISTkSKP09mU2C"><img src="https://img.shields.io/badge/WhatsApp-Join%20Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp Channel"></a>
 </p>
 
 </div>
@@ -36,6 +37,12 @@
 | ✅ | Owner, sudo and bot-name settings load from your `.env` |
 | ✅ | The local economy database (balance, daily, transfer, leaderboard) works |
 | ⚠️ | A **live WhatsApp connection** (pairing code, QR, messages, group admin actions) has **not** been tested, because it needs a real account |
+
+---
+
+## 📢 WhatsApp Channel
+
+Follow the official channel for updates: **[whatsapp.com/channel/0029Vb9cYneISTkSKP09mU2C](https://whatsapp.com/channel/0029Vb9cYneISTkSKP09mU2C)**
 
 ---
 
@@ -114,7 +121,8 @@ You can also manage sudo users from WhatsApp with `.addgsudo`, `.adddmsudo`, `.l
 | `PORT` | | Dashboard port |
 | `PAIR_SITE_URL` | | Pairing server (default is third-party, see above) |
 | `SUDO_NUMBERS`, `ADMIN_NUMBERS`, `OWNER_GROUPS`, `OWNER_EMAIL`, `OWNER_LID`, `BOT_NAME` | | Owner and branding settings |
-| `BOT_CHANNEL_URL`, `BOT_GROUP_URL`, `GROUP_INVITE_CODE`, `CHANNEL_INVITE_KEY` | | Auto-follow **your** channel / join **your** group on pairing (off by default) |
+| `BOT_CHANNEL_URL`, `CHANNEL_INVITE_KEY` | | The bot's WhatsApp channel, followed automatically when a number is paired. Defaults to the DIFASI channel; set `BOT_CHANNEL_URL=` (empty) to turn it off |
+| `BOT_GROUP_URL`, `GROUP_INVITE_CODE` | | Auto-join **your** group on pairing (off by default) |
 | `NEWSLETTER_ID`, `NEWSLETTER_NAME`, `NEWSLETTER_ACCESSIBILITY_TEXT` | | Show your channel on outgoing messages (off by default) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | | Enable the `.report` command with your own Telegram bot |
 | `WOLVAREX_KEY` | | Optional API key for one downloader |
@@ -349,7 +357,7 @@ This build removes things found in the original code that you would not want on 
 - **Removed `.farm` and `.ffarm`.** They let one hard-coded developer number read any file in the project folder over WhatsApp, including session credentials and `.env`.
 - **Removed the hard-coded developer owner bypass.** The original treated two of the author's WhatsApp IDs as owner on every deployment, and special-cased them in the sudo and ban commands.
 - **Removed embedded cloud credentials** (a database token for the author's cloud database, plus a remote download of Telegram and database credentials). The economy now uses a **local database file**.
-- **Auto-follow and auto-join of the author's channel and group is now opt-in**, using your own settings.
+- **Auto-follow now points at the DIFASI channel** (the original author's channel and group were removed). Auto-join of a group is opt-in.
 - **No private data included.** The previous owner's sessions, sudo numbers, groups and balances were not copied.
 - **Rebranded** names, dashboard, menu headings and links. Internal identifiers that other parts depend on (for example the `VANGUARD-MD;;;` session-ID prefix and a few command names such as `vangmem`) were kept so existing features keep working.
 - The `pdf-parse` dependency is pinned to the version the code was written for.

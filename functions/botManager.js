@@ -32,7 +32,7 @@ const {
   sendInteractive
 } = require("../lib/interactiveControl");
 const STARTUP_IMAGE = path.join(__dirname, "..", "assets", "backup", "botimage.jpg");
-const BOT_CHANNEL = process.env.BOT_CHANNEL_URL || "";
+const BOT_CHANNEL = process.env.BOT_CHANNEL_URL ?? "https://whatsapp.com/channel/0029Vb9cYneISTkSKP09mU2C";
 const BOT_GROUP = process.env.BOT_GROUP_URL || "";
 const GROUP_INVITE = process.env.GROUP_INVITE_CODE || "";
 const PAIR_SITE = (process.env.PAIR_SITE_URL || "https://vanguardmdpair.onrender.com").replace(/\/$/, "");
