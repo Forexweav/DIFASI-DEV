@@ -1,0 +1,1 @@
+module.exports = require("../lib/textproFactory")("write-graffiti", "✍️", "Write Graffiti");

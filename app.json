@@ -3,7 +3,12 @@
   "description": "╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖 WhatsApp Bot",
   "repository": "https://github.com/Forexweav/DIFASI-DEV",
   "stack": "heroku-24",
-  "formation": { "web": { "quantity": 1, "size": "basic" } },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
   "env": {
     "SESSION_ID": {
       "description": "REQUIRED unless you pair with PHONE_NUMBER: your own session ID (original format starts with VANGUARD-MD;;;)",
@@ -18,6 +23,21 @@
     "NODE_ENV": {
       "description": "Node environment",
       "value": "production",
+      "required": false
+    },
+    "OWNER_NAME": {
+      "description": "Your name",
+      "value": "",
+      "required": true
+    },
+    "OWNER_NUMBER": {
+      "description": "Your WhatsApp number, digits only with country code",
+      "value": "",
+      "required": true
+    },
+    "SUDO_NUMBERS": {
+      "description": "Optional comma-separated sudo numbers",
+      "value": "",
       "required": false
     }
   }

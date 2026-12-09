@@ -1,0 +1,1 @@
+module.exports = require("./tomp4webp");

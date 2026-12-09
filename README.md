@@ -1,22 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.gif" alt="╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖" width="100%">
+<img src="assets/readme/banner.gif" alt="╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖" width="100%">
 
 # ╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖
 
-**A multi-device WhatsApp bot built on Baileys**
+**A feature-rich, multi-session WhatsApp bot built on Baileys**
 
 <p>
   <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js 18+">
-  <img src="https://img.shields.io/badge/Baileys-WhatsApp%20Multi--Device-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Baileys">
-  <img src="https://img.shields.io/badge/License-MIT-FFC43C?style=for-the-badge" alt="MIT License">
-  <img src="https://img.shields.io/badge/Status-Setup%20Required-288CFF?style=for-the-badge" alt="Status">
+  <img src="https://img.shields.io/badge/Baileys-Multi--Device-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Baileys">
+  <img src="https://img.shields.io/badge/Commands-771-288CFF?style=for-the-badge" alt="771 commands">
+  <img src="https://img.shields.io/badge/License-MIT-FFC43C?style=for-the-badge" alt="MIT">
 </p>
 
 <p>
-  <a href="https://github.com/Forexweav/DIFASI-DEV">
-    <img src="https://img.shields.io/badge/GitHub-Forexweav%2FDIFASI--DEV-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repository">
-  </a>
+  <a href="https://github.com/Forexweav/DIFASI-DEV"><img src="https://img.shields.io/badge/GitHub-Forexweav%2FDIFASI--DEV-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
 </p>
 
 </div>
@@ -25,9 +23,19 @@
 
 ## 📖 About
 
-╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖 is a WhatsApp bot that runs on Node.js and connects to WhatsApp through the Baileys library. It supports session-ID, phone-number pairing and manual `creds.json` connection, and ships with deployment files for Docker, Heroku, Render and Railway.
+╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖 is a WhatsApp bot with **771 command files** across group management, moderation, downloaders, AI chat, media tools, games, economy and more. It supports several WhatsApp sessions at once: the first paired number is the **master**, and further users can be paired through a built-in web dashboard.
 
-> ⚠️ **Verification note:** the bot's runtime code lives in a single obfuscated file (`index.js`). Its commands, dashboard and permission system could not be inspected, so this README deliberately does not list a command reference. Features are documented only once they are confirmed by running the bot with your own account.
+> **Project status.** This is a rebranded, security-hardened derivative of the open-source [`mradminblue/vanguardmd`](https://github.com/mradminblue/vanguardmd) bot (MIT). See [What changed](#-what-changed-from-the-original) before you deploy.
+
+### ✅ Verified vs. ⚠️ not yet verified
+
+| | |
+|:--|:--|
+| ✅ | All **771** command files load without errors on Node 22 |
+| ✅ | The dashboard starts and serves the page (title, branding) |
+| ✅ | Owner, sudo and bot-name settings load from your `.env` |
+| ✅ | The local economy database (balance, daily, transfer, leaderboard) works |
+| ⚠️ | A **live WhatsApp connection** (pairing code, QR, messages, group admin actions) has **not** been tested, because it needs a real account |
 
 ---
 
@@ -40,62 +48,311 @@ cd DIFASI-DEV
 npm install --legacy-peer-deps
 
 cp .env.example .env
-# edit .env and fill in YOUR OWN values (see below)
+nano .env        # fill in your owner details (see below)
 
 node index.js
 ```
 
-Keep it running with PM2 on a VPS:
+Keep it alive on a VPS with PM2:
 
 ```bash
 npm install -g pm2
 pm2 start index.js --name difasi-bot
-pm2 save
-pm2 startup
+pm2 save && pm2 startup
 ```
+
+Requires **Node.js 18+** and `ffmpeg` on the system path (the Docker image installs it).
 
 ---
 
 ## 🔗 Connecting Your WhatsApp
 
-Use **your own** WhatsApp account. Never reuse someone else's session.
+Always connect **your own** account.
 
 | Method | How |
 |:--|:--|
-| 🔑 **Session ID** | Put your session ID in `SESSION_ID` in `.env` |
-| 📱 **Phone number (pairing code)** | Set `PHONE_NUMBER` (digits only, with country code). On first start the bot prints a pairing code in the terminal. In WhatsApp go to **Linked Devices → Link a Device → Link with phone number** and enter it |
-| 📁 **Manual creds** | Place a `creds.json` from a Baileys pairing tool in the `session/` folder, then start the bot |
+| 📱 **Pairing code (terminal)** | Start the bot, choose the number option, enter your number. In WhatsApp open **Linked Devices → Link a Device → Link with phone number** and type the code shown |
+| 🌐 **Dashboard (code or QR)** | The master creates a pairing token with `.createtoken`. The user opens the dashboard (`http://YOUR-HOST:PORT/`), enters the token (`vg_...`), then chooses a pairing code or a QR code |
+| 🔑 **Session ID** | Put an existing session ID for your own account in `SESSION_ID`, or paste it when the terminal asks |
 
-> QR-code pairing is **not confirmed** in this project. It has not been tested.
+Token management commands: `.createtoken`, `.listtokens`, `.deltoken`.
+
+> **About the pairing server.** Pairing codes and session credentials are generated by a server. By default that is `https://vanguardmdpair.onrender.com`, which is run by the **original project's author**, not by you. If you care about who can see your login data, run or choose your own pairing server and set `PAIR_SITE_URL`.
+
+<div align="center">
+  <img src="assets/readme/dashboard.png" alt="Pairing dashboard" width="560">
+  <br><sub>The self-service pairing dashboard</sub>
+</div>
 
 ---
 
-## ⚙️ Configuration
+## 👑 Owner Configuration
 
-Copy `.env.example` to `.env`. Do not use quotes or spaces, and never commit `.env`.
+Everything is set in `.env` (copy it from `.env.example`). Nothing from the previous owner is included.
 
-| Variable | Required | Description |
+| Variable | What to put | Where to find it |
+|:--|:--|:--|
+| `OWNER_NAME` | Your name | Anything you like |
+| `OWNER_NUMBER` | Your WhatsApp number, digits only with country code | The number you pair with, e.g. `256700000001` |
+| `OWNER_EMAIL` | Your email | Optional contact detail |
+| `SUDO_NUMBERS` | Comma-separated numbers with sudo rights | People you trust to use owner-level commands |
+| `ADMIN_NUMBERS` | Comma-separated admin numbers | Optional |
+| `OWNER_GROUPS` | Comma-separated group IDs (look like `1203630...@g.us`) | Optional |
+| `OWNER_LID` | Your WhatsApp LID | Optional, appears in logs after you message the bot |
+| `BOT_NAME` | Display name | Defaults to ╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖 |
+
+You can also manage sudo users from WhatsApp with `.addgsudo`, `.adddmsudo`, `.listgsudo` and related commands.
+
+---
+
+## ⚙️ Environment Variables
+
+| Variable | Required | Purpose |
 |:--|:--:|:--|
-| `SESSION_ID` | One of these | Your session ID, if you connect that way |
-| `PHONE_NUMBER` | One of these | Your WhatsApp number, digits only, with country code, no `+` |
-| `NODE_ENV` | No | Set to `production` on hosts (done in the deploy files) |
+| `OWNER_NAME`, `OWNER_NUMBER` | ✅ | Identify the owner |
+| `PHONE_NUMBER` or `SESSION_ID` | one of | How the master session connects |
+| `PORT` | | Dashboard port |
+| `PAIR_SITE_URL` | | Pairing server (default is third-party, see above) |
+| `SUDO_NUMBERS`, `ADMIN_NUMBERS`, `OWNER_GROUPS`, `OWNER_EMAIL`, `OWNER_LID`, `BOT_NAME` | | Owner and branding settings |
+| `BOT_CHANNEL_URL`, `BOT_GROUP_URL`, `GROUP_INVITE_CODE`, `CHANNEL_INVITE_KEY` | | Auto-follow **your** channel / join **your** group on pairing (off by default) |
+| `NEWSLETTER_ID`, `NEWSLETTER_NAME`, `NEWSLETTER_ACCESSIBILITY_TEXT` | | Show your channel on outgoing messages (off by default) |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | | Enable the `.report` command with your own Telegram bot |
+| `WOLVAREX_KEY` | | Optional API key for one downloader |
+| `TURSO_URL`, `TURSO_TOKEN` | | Optional cloud sync of timezones with your own database |
+| `ECONOMY_DB_URL`, `ECONOMY_DB_TOKEN` | | Optional remote economy database (defaults to a local file) |
 
-### 👑 Owner settings
+### 🌐 Third-party services
 
-The previous owner's number and details are not included. The bot's owner and sudo settings are set inside the obfuscated code, so they could not be located or replaced. The first account that connects is treated as the master by the original project's documentation, so **pair your own account first**.
+Many commands call free public APIs (for example ephoto360, several community API hosts, and downloader services). They are outside this project's control, so individual commands can stop working when those services change.
 
 ---
 
-## ☁️ Deployment
+## 🧩 Features
 
-| Platform | File |
-|:--|:--|
-| 🐳 Docker | `Dockerfile` |
-| 🟣 Heroku | `heroku.yml`, `app.json`, `Procfile` |
-| 🎨 Render | `render.yaml` |
-| 🚆 Railway | `railway.json` |
+Default prefix is `.` and the menu is available through `.menu`. Bot modes: `.public`, `.private`, `.inbox`, `.groups`.
 
-Set `SESSION_ID` (or `PHONE_NUMBER`) as an environment variable on the platform. Start command: `node index.js`.
+| Category | Menu commands |
+|:--|:--:|
+| 👑 OWNER | 94 |
+| 🔐 OWNER SECURITY | 24 |
+| ⚙️ SETTINGS | 38 |
+| 🛡️ PRIVACY | 17 |
+| 🌍 MULTISESSION | 11 |
+| 📡 INFO | 21 |
+| 🕐 TIME & DATE | 9 |
+| 🤖 AI | 18 |
+| 👥 GROUP | 60 |
+| 🛠️ TOOLS & UTILITY | 55 |
+| 🎵 SOUND MAGIC FX | 19 |
+| 🎬 VIDEO & IMAGE | 13 |
+| 🎨 TEXT MAKER | 17 |
+| 🎨 EPHOTO EFFECTS | 46 |
+| 🥷 ANIME | 25 |
+| ⬇️ DOWNLOADER | 31 |
+| 👁️ STATUS | 8 |
+| 🌸 FUN & MISC | 29 |
+| 🎮 GAME | 22 |
+| 💰 ECONOMY | 6 |
+| 🗿 MANGA | 34 |
+| ⚽️ SPORTS | 18 |
+| 📖 EDUCATION | 9 |
+| 🎤 MAGIC SOUND | 10 |
+| 🔤 WRITING | 14 |
+
+**648** commands appear in the menu and **123** more command files exist outside it, for **771** in total.
+
+### 📚 Command reference
+
+Expand a category to see its command names (use your prefix, for example `.menu`).
+
+<details>
+<summary><b>👑 OWNER</b> &nbsp;(94)</summary>
+
+`vangmem` `vangadmin` `vangall` `ghostmem` `ghostadmin` `ghostall` `voadmin` `vomem` `votagall` `all` `ban` `block` `broadcast` `channeljid` `chjid` `clearban` `cleartemp` `delete` `dump` `exit` `gcp` `getpp` `groups` `inbox` `join` `lastseen` `leave` `listban` `listblocked` `listp` `mode` `online` `ppp` `private` `public` `resetmenuimg` `restart` `setbotname` `setownername` `setownernumber` `setmenuimg` `setpp` `temprepo` `unban` `unbanall` `unblock` `update` `vanguardsend` `vanguardspam` `vanguardspam2` `vanguardspam3` `vv` `vv2` `phrasecommand` `phrasecommandset` `phrasecommanddel` `phrasecommandlist` `phrasecommandclear` `pcommand` `pcommandset` `pcommanddel` `pcommandlist` `pcommandclear` `setmenuvideo` `setmenustyle` `setmenucontext` `setdevname` `setmenudev` `up` `pair` `pair2` `clear` `spam` `emojicmd` `emojicmddel` `emojicmdset` `stickercmd` `stickercmdset` `stickercmddel` `stickercmdlist` `chatbotadd` `chatbotrem` `chatbotclear` `chatbotlist` `cc` `cf` `createtoken` `deltoken` `listtokens` `pairsite` `pairlink` `senttoall` `senttonotadmin` `senttoadmin`
+
+</details>
+
+<details>
+<summary><b>🔐 OWNER SECURITY</b> &nbsp;(24)</summary>
+
+`adddmban` `adddmsudo` `addgban` `addgsudo` `addignorelist` `addsudo` `cleardmban` `cleardmsudo` `cleargban` `cleargsudo` `clearignorelist` `clearsudo` `listdmban` `listdmsudo` `listgban` `listgsudo` `listignorelist` `listsudo` `remdmban` `remdmsudo` `remgban` `remgsudo` `remignorelist` `remsudo`
+
+</details>
+
+<details>
+<summary><b>⚙️ SETTINGS</b> &nbsp;(38)</summary>
+
+`alwayonline` `anticall` `anticallmode` `anticallmsg` `anticallreset` `anticallstatus` `anticalltest` `anticallwhitelist` `anticallblacklist` `anticallblacklistmode` `anticallblacklistmsg` `antidelete` `antideletestatus` `antiedit` `autobio` `autoreact` `autoreactstatus` `autoread` `autorecord` `autorecordtype` `autosavestatus` `autotype` `autoviewstatus` `chatbot` `chatbotoff` `chatbotdms` `chatbotgc` `chatbotgroup` `chatbotall` `close` `open` `setprefix` `statusemoji` `togstatus` `tostatus` `gcstatus` `groupstatus` `togroupstatus`
+
+</details>
+
+<details>
+<summary><b>🛡️ PRIVACY</b> &nbsp;(17)</summary>
+
+`addbadword` `antibadword` `antigroupmention` `antilink` `antimedia` `antisticker` `resetlink` `toviewonce` `antiviewonce` `antigroupstatus` `antiword` `antigif` `antivoicenote` `antilocation` `antidocument` `antivideo` `antiphoto`
+
+</details>
+
+<details>
+<summary><b>🌍 MULTISESSION</b> &nbsp;(11)</summary>
+
+`setmode` `connect` `connect2` `disconnect` `disconnectall` `delbot` `delbotall` `listbots` `botheap` `offload` `offloadall`
+
+</details>
+
+<details>
+<summary><b>📡 INFO</b> &nbsp;(21)</summary>
+
+`alive` `botstatus` `check` `device` `getsettings` `gset` `help` `ms` `owner` `ping` `ping2` `repo` `runtime` `speed` `status` `time` `totalmembers` `uptime` `userid` `myid` `report`
+
+</details>
+
+<details>
+<summary><b>🕐 TIME & DATE</b> &nbsp;(9)</summary>
+
+`time` `date` `calendar` `worldclock` `timezones` `tzsearch` `tzconvert` `settimezone` `offset`
+
+</details>
+
+<details>
+<summary><b>🤖 AI</b> &nbsp;(18)</summary>
+
+`claude` `gemini` `gpt` `grok` `meta` `liama` `story` `vangai` `imagine` `deepseek` `mistral` `blackbox` `copilot` `qwen` `perplexity` `bard` `vinci` `cincinnati`
+
+</details>
+
+<details>
+<summary><b>👥 GROUP</b> &nbsp;(60)</summary>
+
+`active` `add` `admins` `antispam` `antibot` `antitagadmin` `antitagmem` `approve` `approveall` `cancel` `cancelkick` `cancelkickinactive` `closetime` `demote` `gcgc` `gcgc2` `goodbye` `googbye` `groupinfo` `groupreset` `hidetag` `kick` `kickall` `kickinactive` `link` `listactive` `listinactive` `lock` `locktime` `members` `mtag` `opentime` `poll` `promactive` `promote` `remove` `resetlink` `setdesc` `setgpp` `setgroupname` `stalk` `tagall` `topactive` `warn` `welcome` `gstatus` `togstatus` `getgpp` `grouppp` `groupdesc` `desc` `gjid` `groupjid` `jid` `groupeventsmsg` `resetdemotemsg` `resetpromotemsg` `setdemotemsg` `setpromotemsg` `groupevents`
+
+</details>
+
+<details>
+<summary><b>🛠️ TOOLS & UTILITY</b> &nbsp;(55)</summary>
+
+`archive` `base64` `binary` `calculate` `cb` `clipboard` `genpass` `getfile` `gfile` `morse` `qrcode` `sentence` `shazam` `steal` `sticker` `s` `stream` `take` `toimage` `toimg` `tomp4` `tovideo` `unarchive` `upload` `vcf` `vcflist` `genvcf` `image` `find` `analyse` `ss` `contacts` `file` `zip` `stkall` `tourl` `catbox` `wc` `jsonformat` `fliptext` `urlinfo` `numinfo` `pdf2image` `image2pdf` `pdf2word` `word2pdf` `text2word` `text2doc` `readdoc` `text2pdf` `ascii` `tinyurl` `gaymeter` `typing` `slowtyping`
+
+</details>
+
+<details>
+<summary><b>🎵 SOUND MAGIC FX</b> &nbsp;(19)</summary>
+
+`audiofx` `bass` `blown` `chipmunk` `deep` `earrape` `fast` `fat` `nightcore` `reverse` `robot` `slow` `toaudio` `tts` `tts2` `tts3` `reverb` `echo` `8daudio`
+
+</details>
+
+<details>
+<summary><b>🎬 VIDEO & IMAGE</b> &nbsp;(13)</summary>
+
+`tovoicenote` `tovn` `toppt` `lossless` `invert` `grayscale` `sharpen` `blur` `mirror` `flip` `rotate` `crop` `resize`
+
+</details>
+
+<details>
+<summary><b>🎨 TEXT MAKER</b> &nbsp;(17)</summary>
+
+`1917` `arena` `blankpink` `devil` `fire` `glitch` `hacker` `ice` `leaves` `light` `matrix` `metallic` `neon` `purple` `sand` `snow` `thunder`
+
+</details>
+
+<details>
+<summary><b>🎨 EPHOTO EFFECTS</b> &nbsp;(46)</summary>
+
+`1917style` `advancedglow` `blackpinklogo` `blackpinkstyle` `cartoonstyle` `deletingtext` `dragonball` `effectclouds` `flag3dtext` `flagtext` `galaxystyle` `glitchtext` `glowingtext` `gradienttext` `graffiti` `incandescent` `lighteffects` `luxurygold` `makingneon` `matrix` `multicoloredneon` `neonglitch` `papercutstyle` `pixelglitch` `royaltext` `sand` `summerbeach` `topography` `typography` `watercolortext` `writetext` `writegraffiti` `wetglass` `pavement` `narutotext` `graffiti2` `foggysmile` `foggysad` `foggyheart` `foggyflower` `foggycat` `foggybear` `devilwings` `comic` `cartoongraffiti` `bear`
+
+</details>
+
+<details>
+<summary><b>🥷 ANIME</b> &nbsp;(25)</summary>
+
+`anime` `hneko` `hwaifu` `konachan` `loli` `megumin` `milf` `neko` `random` `waifu` `feed` `tickle` `smug` `cuddle` `slap` `animuquote` `facepalm` `wink` `cry` `nom` `poke` `pat` `kiss` `hug` `character`
+
+</details>
+
+<details>
+<summary><b>⬇️ DOWNLOADER</b> &nbsp;(31)</summary>
+
+`facebook` `iplay` `iplay2` `instagram` `ig` `music` `music2` `play` `play2` `song` `song2` `spotify` `telesticker` `tiktok` `tt` `video` `video2` `ytmp4` `ytmp4doc` `ytmp3` `ytmp3doc` `hentaidl` `hentai` `xxsearch` `xndl` `xnsearch` `xxdl` `app` `mediafire` `pinterest` `twitter`
+
+</details>
+
+<details>
+<summary><b>👁️ STATUS</b> &nbsp;(8)</summary>
+
+`fetch` `fetch2` `save` `save2` `vv` `vv2` `savegs` `savegroupstatus`
+
+</details>
+
+<details>
+<summary><b>🌸 FUN & MISC</b> &nbsp;(29)</summary>
+
+`8ball` `apk` `bible` `compliment` `dare` `didyk` `emojimix` `fact` `flirt` `goodnight` `impressive` `joke` `lyrics` `m` `meme` `menu` `quote` `quran` `rate` `roast` `say` `ship` `tag` `translate` `truth` `wasted` `weather` `heart` `slowheart`
+
+</details>
+
+<details>
+<summary><b>🎮 GAME</b> &nbsp;(22)</summary>
+
+`chess` `penalty` `helicopter` `football` `tetris` `flappybird` `snake` `snakeclassic` `piano` `dinosaur` `dangerdash` `finishcards` `coin` `dice` `guess` `move` `quizz` `rps` `tictactoe` `quiz` `wyr` `truthordare`
+
+</details>
+
+<details>
+<summary><b>💰 ECONOMY</b> &nbsp;(6)</summary>
+
+`balance` `daily` `leaderboard` `rob` `transfer` `work`
+
+</details>
+
+<details>
+<summary><b>🗿 MANGA</b> &nbsp;(34)</summary>
+
+`akira` `akiyama` `anna` `asuna` `ayuzawa` `boruto` `chiho` `chitoge` `deidara` `eba` `elaina` `emilia` `erza` `hestia` `hinata` `inori` `isuzu` `itachi` `itori` `kaga` `kagura` `kaori` `keneki` `kotori` `kurumi` `madara` `mikasa` `miku` `minato` `naruto` `nezuko` `sagiri` `sakura` `sasuke`
+
+</details>
+
+<details>
+<summary><b>⚽️ SPORTS</b> &nbsp;(18)</summary>
+
+`leagues` `live` `epltable` `pl` `cl` `laliga` `bundesliga` `seriea` `ligue1` `standings pl` `fixtures pl` `results pl` `topscorers pl` `laligatable` `eplupcoming` `epltopscorers` `epl` `footballnews`
+
+</details>
+
+<details>
+<summary><b>📖 EDUCATION</b> &nbsp;(9)</summary>
+
+`bookid` `booksearch` `chemistry` `maths` `physics` `dictionary` `grammar` `randompoem` `fruitinfo`
+
+</details>
+
+<details>
+<summary><b>🎤 MAGIC SOUND</b> &nbsp;(10)</summary>
+
+`nahida` `nami` `annah` `optimusprime` `goku` `elonmusk` `mickeymouse` `kendrick` `angella` `eminem`
+
+</details>
+
+<details>
+<summary><b>🔤 WRITING</b> &nbsp;(14)</summary>
+
+`arrows` `asian` `binary` `braille` `bubble` `cherokee` `circled` `circlenegative` `currency` `cyrillic` `diacritics` `dotted` `doublestruck` `doubleunderlined`
+
+</details>
+
+---
+
+## 🛡️ What Changed From The Original
+
+This build removes things found in the original code that you would not want on your own server:
+
+- **Removed `.farm` and `.ffarm`.** They let one hard-coded developer number read any file in the project folder over WhatsApp, including session credentials and `.env`.
+- **Removed the hard-coded developer owner bypass.** The original treated two of the author's WhatsApp IDs as owner on every deployment, and special-cased them in the sudo and ban commands.
+- **Removed embedded cloud credentials** (a database token for the author's cloud database, plus a remote download of Telegram and database credentials). The economy now uses a **local database file**.
+- **Auto-follow and auto-join of the author's channel and group is now opt-in**, using your own settings.
+- **No private data included.** The previous owner's sessions, sudo numbers, groups and balances were not copied.
+- **Rebranded** names, dashboard, menu headings and links. Internal identifiers that other parts depend on (for example the `VANGUARD-MD;;;` session-ID prefix and a few command names such as `vangmem`) were kept so existing features keep working.
+- The `pdf-parse` dependency is pinned to the version the code was written for.
 
 ---
 
@@ -103,20 +360,22 @@ Set `SESSION_ID` (or `PHONE_NUMBER`) as an environment variable on the platform.
 
 | Problem | What to try |
 |:--|:--|
-| `npm install` fails on peer dependencies | Use `npm install --legacy-peer-deps` |
-| No pairing code appears | Make sure `PHONE_NUMBER` has digits only, and no session exists in `session/` |
-| Bot logs out repeatedly | Delete the `session/` folder and pair again with your own account |
+| `npm install` fails on a postinstall download | Run `npm install --legacy-peer-deps --ignore-scripts`, then `npm rebuild better-sqlite3 sharp` |
+| No pairing code appears | Use digits only for the number, and delete the `session/` folder if an old session exists |
+| Bot logs out repeatedly | Delete `session/` and pair again with your own account |
+| `ffmpeg` errors | Install `ffmpeg` and make sure it is on your path |
+| A download command fails | The external API it uses may be down. Try again later |
 
 ---
 
 ## ⚖️ Responsible Use & License
 
-This project is for educational and personal use. Do not use it for spam, harassment or anything that breaks WhatsApp's Terms of Service, which can get accounts banned.
+Use this bot only on accounts you own and in line with WhatsApp's Terms of Service. The bot includes message-flood style commands; using them can get your number **banned**, so use them only where you have permission.
 
-Released under the **MIT License**. The original copyright notice is kept in [`LICENSE`](LICENSE) as the license requires. The bot code is derived from the open-source project at `mradminblue/vanguardmd`.
+Released under the **MIT License**. The original copyright notice (© 2026 mradminblue) is kept in [`LICENSE`](LICENSE), as the license requires.
 
 <div align="center">
 
-<sub>╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖 · maintained by Forexweav</sub>
+<sub>╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖 &middot; maintained by Forexweav &middot; <a href="https://github.com/Forexweav/DIFASI-DEV">github.com/Forexweav/DIFASI-DEV</a></sub>
 
 </div>
