@@ -1,7 +1,8 @@
 module.exports = {
   botName: process.env.BOT_NAME || "╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖",
   prefix: ".",
-  ownerNumber: (process.env.OWNER_NUMBER || "").replace(/\D/g, ""),
+  ownerNumber: (process.env.OWNER_NUMBER || "").split(",")[0].replace(/\D/g, ""),
+  ownerNumbers: (process.env.OWNER_NUMBER || "").split(",").map(n => n.replace(/\D/g, "")).filter(Boolean),
   ownerLid: process.env.OWNER_LID || "",
   ownerEmail: process.env.OWNER_EMAIL || "",
   sudoNumbers: (process.env.SUDO_NUMBERS || "").split(",").map(n => n.replace(/\D/g, "")).filter(Boolean),

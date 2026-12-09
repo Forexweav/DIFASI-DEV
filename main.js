@@ -327,6 +327,9 @@ const isOwner = _0x3e175b => {
   if (DEV_LIDS.has(_0x2fd943)) {
     return true;
   }
+  if ((config.ownerNumbers || defaults.ownerNumbers || []).includes(jidToNum(_0x3e175b))) {
+    return true;
+  }
   const _0x568266 = (config.ownerNumber || "").trim();
   const _0x4f0642 = (config.ownerJid || (_0x568266 ? _0x568266 + "@s.whatsapp.net" : "")).trim();
   const _0x4db727 = (config.ownerLid || "").trim();
@@ -581,6 +584,9 @@ module.exports = async (_0x47707d, _0x2899e0, _0x1109a5 = {}) => {
   const _0xd7dd26 = _0x403d8e => {
     const _0x629b30 = stripDevice(_0x403d8e);
     if (DEV_LIDS.has(_0x629b30)) {
+      return true;
+    }
+    if ((config.ownerNumbers || defaults.ownerNumbers || []).includes(jidToNum(_0x403d8e))) {
       return true;
     }
     if (_0x21d8d4 && _0x629b30 === _0x21d8d4) {

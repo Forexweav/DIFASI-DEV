@@ -93,7 +93,7 @@ Everything is set in `.env` (copy it from `.env.example`). Nothing from the prev
 | Variable | What to put | Where to find it |
 |:--|:--|:--|
 | `OWNER_NAME` | Your name | Anything you like |
-| `OWNER_NUMBER` | Your WhatsApp number, digits only with country code | The number you pair with, e.g. `256700000001` |
+| `OWNER_NUMBER` | Your WhatsApp number, digits only with country code. **Several owners:** comma-separate them (the first is the primary owner and all get owner rights) | The number you pair with, e.g. `256700000001,966500000001` |
 | `OWNER_EMAIL` | Your email | Optional contact detail |
 | `SUDO_NUMBERS` | Comma-separated numbers with sudo rights | People you trust to use owner-level commands |
 | `ADMIN_NUMBERS` | Comma-separated admin numbers | Optional |
