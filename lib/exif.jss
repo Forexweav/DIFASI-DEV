@@ -1,5 +1,5 @@
 // ============================================================
-//  VANGUARD MD — lib/exif.js
+//  DIFASI BOT — lib/exif.js
 //  Sticker Factory & Metadata Injector
 // ============================================================
 
@@ -74,8 +74,8 @@ async function writeExif(mediaBuffer, isVideo, metadata) {
     if (metadata.packname || metadata.author) {
         const img = new webp.Image()
         const json = { 
-            "sticker-pack-id": `VANGUARD-MD-${crypto.randomBytes(4).toString('hex')}`, 
-            "sticker-pack-name": metadata.packname || "Vanguard MD", 
+            "sticker-pack-id": `DIFASI-BOT-${crypto.randomBytes(4).toString('hex')}`, 
+            "sticker-pack-name": metadata.packname || "DIFASI BOT", 
             "sticker-pack-publisher": metadata.author || "Admin", 
             "emojis": metadata.categories ? metadata.categories : ["🤖", "🗿"] 
         }

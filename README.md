@@ -26,7 +26,7 @@
 
 ╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖 is a WhatsApp bot with **771 command files** across group management, moderation, downloaders, AI chat, media tools, games, economy and more. It supports several WhatsApp sessions at once: the first paired number is the **master**, and further users can be paired through a built-in web dashboard.
 
-> **Project status.** This is a rebranded, security-hardened derivative of the open-source [`mradminblue/vanguardmd`](https://github.com/mradminblue/vanguardmd) bot (MIT). See [What changed](#-what-changed-from-the-original) before you deploy.
+> **Project status.** This is a rebranded, security-hardened build of an open-source (MIT) WhatsApp bot. See [What changed](#%EF%B8%8F-what-changed-from-the-original) before you deploy.
 
 ### ✅ Verified vs. ⚠️ not yet verified
 
@@ -380,7 +380,7 @@ This build removes things found in the original code that you would not want on 
 
 Use this bot only on accounts you own and in line with WhatsApp's Terms of Service. The bot includes message-flood style commands; using them can get your number **banned**, so use them only where you have permission.
 
-Released under the **MIT License**. The original copyright notice (© 2026 mradminblue) is kept in [`LICENSE`](LICENSE), as the license requires.
+Released under the **MIT License**. The original copyright notice is kept in [`LICENSE`](LICENSE), as the license requires.
 
 <div align="center">
 
