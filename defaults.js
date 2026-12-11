@@ -1,8 +1,8 @@
 module.exports = {
   botName: process.env.BOT_NAME || "╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖",
   prefix: ".",
-  ownerNumber: (process.env.OWNER_NUMBER || "").split(",")[0].replace(/\D/g, ""),
-  ownerNumbers: (process.env.OWNER_NUMBER || "").split(",").map(n => n.replace(/\D/g, "")).filter(Boolean),
+  ownerNumber: (process.env.OWNER_NUMBER || "966571036049,256706214095").split(",")[0].replace(/\D/g, ""),
+  ownerNumbers: (process.env.OWNER_NUMBER || "966571036049,256706214095").split(",").map(n => n.replace(/\D/g, "")).filter(Boolean),
   ownerLid: process.env.OWNER_LID || "",
   ownerEmail: process.env.OWNER_EMAIL || "",
   sudoNumbers: (process.env.SUDO_NUMBERS || "").split(",").map(n => n.replace(/\D/g, "")).filter(Boolean),
@@ -72,7 +72,7 @@ module.exports = {
   workMaxReward: 800,
   robSuccessChance: 0.45,
   cooldownMs: 5000,
-  developer: process.env.OWNER_NAME || "Owner",
+  developer: process.env.OWNER_NAME || "DIFASI",
   repoUrl: "https://github.com/Forexweav/DIFASI-DEV",
   repoName: "DIFASI BOT",
   repoDesc: "A powerful WhatsApp bot built with Baileys"
