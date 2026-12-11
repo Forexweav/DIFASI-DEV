@@ -364,6 +364,18 @@ This build removes things found in the original code that you would not want on 
 
 ---
 
+## 🔄 Checking for Upstream Updates
+
+This project was built from a package that its original author can update. To see whether anything new has appeared:
+
+```bash
+npm run check-updates
+```
+
+It prints `UNCHANGED` or `CHANGED` and never runs the downloaded file. If it reports a change, review the new code before adding it: earlier versions contained developer backdoors and hard-coded credentials that had to be removed. After reviewing and porting, record the new checksum with `node tools/check-upstream.js --update`.
+
+---
+
 ## 🛠️ Troubleshooting
 
 | Problem | What to try |

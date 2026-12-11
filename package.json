@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js"
+    "dev": "nodemon index.js",
+    "check-updates": "node tools/check-upstream.js"
   },
   "dependencies": {
     "@adiwajshing/keyed-db": "^0.2.4",
