@@ -12,7 +12,7 @@ module.exports = async _0x4ba8a8 => {
   try {
     const _0x253f85 = proto.Message.InteractiveMessage.create({
       body: proto.Message.InteractiveMessage.Body.create({
-        text: "🚀 *DIFASI MAX* 🚀\n\nSelect an option below:"
+        text: "🚀 *DIFASI FX* 🚀\n\nSelect an option below:"
       }),
       footer: proto.Message.InteractiveMessage.Footer.create({
         text: "Powered by Manual NativeFlow"
