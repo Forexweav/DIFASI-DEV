@@ -41,13 +41,13 @@ module.exports = async _0xb3891f => {
   const _0x333496 = getGroupSettings(_0x25065d);
   const _0x5b8dc5 = parseEnforcerArgs(_0x53378a, _0x333496, "anticontact");
   if (_0x5b8dc5.error) {
-    return _0x564e38("👤 *ANTI CONTACT*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x5b8dc5.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x333496.anticontact ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x333496.anticontactAction || "warn") + "\n_Example: .anticontact kick | .anticontact off_\n");
+    return _0x564e38("👤 *ANTI CONTACT*\n" + _0x5b8dc5.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x333496.anticontact ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x333496.anticontactAction || "warn") + "\n_Example: .anticontact kick | .anticontact off_\n");
   }
   saveGroupSettings(_0x25065d, {
     anticontact: _0x5b8dc5.enabled,
     anticontactAction: _0x5b8dc5.action
   });
-  await _0x564e38("👤 *ANTI CONTACT*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x5b8dc5.replyText + "\n" + (_0x5b8dc5.enabled ? "_Contact cards sent by non-admins will be " + (_0x5b8dc5.action === "warn" ? "warned (3 = kick)" : _0x5b8dc5.action === "delete" ? "silently deleted" : _0x5b8dc5.action === "kick" ? "silently kicked" : "deleted + user kicked") + "_\n" : "_Contacts are now allowed_\n"));
+  await _0x564e38("👤 *ANTI CONTACT*\n✅ *Updated*\n" + (_0x5b8dc5.enabled ? "_Contact cards sent by non-admins will be " + (_0x5b8dc5.action === "warn" ? "warned (3 = kick)" : _0x5b8dc5.action === "delete" ? "silently deleted" : _0x5b8dc5.action === "kick" ? "silently kicked" : "deleted + user kicked") + "_\n" : "_Contacts are now allowed_\n"));
 };
 module.exports.enforce = async (_0x10e349, _0x4f2601, _0xc12a83, _0x531adb) => {
   try {

@@ -34,13 +34,13 @@ module.exports = async _0x58d8f6 => {
   const _0x10891c = getGroupSettings(_0x29ee76);
   const _0x1041cf = parseEnforcerArgs(_0x32cb22, _0x10891c, "antisticker");
   if (_0x1041cf.error) {
-    return _0x418892("🎭 *ANTI STICKER*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x1041cf.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x10891c.antisticker ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x10891c.antistickerAction || "warn") + "\n_Example: .antisticker kick | .antisticker off_\n");
+    return _0x418892("🎭 *ANTI STICKER*\n" + _0x1041cf.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x10891c.antisticker ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x10891c.antistickerAction || "warn") + "\n_Example: .antisticker kick | .antisticker off_\n");
   }
   saveGroupSettings(_0x29ee76, {
     antisticker: _0x1041cf.enabled,
     antistickerAction: _0x1041cf.action
   });
-  await _0x418892("🎭 *ANTI STICKER*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x1041cf.replyText + "\n" + (_0x1041cf.enabled ? "_Stickers from non-admins will be " + (_0x1041cf.action === "warn" ? "warned (3 = kick)" : _0x1041cf.action === "delete" ? "silently deleted" : _0x1041cf.action === "kick" ? "silently kicked" : "deleted and sender kicked") + "_\n" : "_Stickers are now allowed_\n"));
+  await _0x418892("🎭 *ANTI STICKER*\n✅ *Updated*\n" + (_0x1041cf.enabled ? "_Stickers from non-admins will be " + (_0x1041cf.action === "warn" ? "warned (3 = kick)" : _0x1041cf.action === "delete" ? "silently deleted" : _0x1041cf.action === "kick" ? "silently kicked" : "deleted and sender kicked") + "_\n" : "_Stickers are now allowed_\n"));
 };
 module.exports.enforce = async (_0x580b7f, _0x3748e3, _0x16e87b, _0x1f5096) => {
   try {

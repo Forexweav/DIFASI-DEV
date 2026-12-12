@@ -52,13 +52,13 @@ module.exports = async _0x554c52 => {
   const _0x5dc983 = getGroupSettings(_0x3beee0);
   const _0x2f92ff = parseEnforcerArgs(_0x25a48d, _0x5dc983, "antiforward");
   if (_0x2f92ff.error) {
-    return _0x3508c0("🔁 *ANTI FORWARD*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x2f92ff.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x5dc983.antiforward ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x5dc983.antiforwardAction || "warn") + "\n_Example: .antiforward kick | .antiforward off_\n");
+    return _0x3508c0("🔁 *ANTI FORWARD*\n" + _0x2f92ff.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x5dc983.antiforward ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x5dc983.antiforwardAction || "warn") + "\n_Example: .antiforward kick | .antiforward off_\n");
   }
   saveGroupSettings(_0x3beee0, {
     antiforward: _0x2f92ff.enabled,
     antiforwardAction: _0x2f92ff.action
   });
-  await _0x3508c0("🔁 *ANTI FORWARD*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x2f92ff.replyText + "\n" + (_0x2f92ff.enabled ? "_Forwarded messages by non-admins will be " + (_0x2f92ff.action === "warn" ? "warned (3 = kick)" : _0x2f92ff.action === "delete" ? "silently deleted" : _0x2f92ff.action === "kick" ? "silently kicked" : "deleted + user kicked") + "_\n" : "_Forwarded messages are now allowed_\n"));
+  await _0x3508c0("🔁 *ANTI FORWARD*\n✅ *Updated*\n" + (_0x2f92ff.enabled ? "_Forwarded messages by non-admins will be " + (_0x2f92ff.action === "warn" ? "warned (3 = kick)" : _0x2f92ff.action === "delete" ? "silently deleted" : _0x2f92ff.action === "kick" ? "silently kicked" : "deleted + user kicked") + "_\n" : "_Forwarded messages are now allowed_\n"));
 };
 module.exports.enforce = async (_0x70dc37, _0x29e7cc, _0x2e34e7, _0x228ea5) => {
   try {

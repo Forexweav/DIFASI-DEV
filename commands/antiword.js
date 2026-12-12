@@ -75,13 +75,13 @@ module.exports = async _0x2dba82 => {
   }
   const _0x5b595f = parseEnforcerArgs(_0x45c367, _0x390593, KEY);
   if (_0x5b595f.error) {
-    return _0x3d339e("🚫 *ANTI WORD*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x5b595f.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x390593[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x390593[KEY + "Action"] || "warn") + "\n📝 *Words:* " + _0x16705b.length + "\n💡 Use `.antiword add/remove/list/clear`\n_Example: .antiword kick | .antiword off_");
+    return _0x3d339e("🚫 *ANTI WORD*\n" + _0x5b595f.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x390593[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x390593[KEY + "Action"] || "warn") + "\n📝 *Words:* " + _0x16705b.length + "\n💡 Use `.antiword add/remove/list/clear`\n_Example: .antiword kick | .antiword off_");
   }
   saveGroupSettings(_0x59cc1c, {
     [KEY]: _0x5b595f.enabled,
     [KEY + "Action"]: _0x5b595f.action
   });
-  await _0x3d339e("🚫 *ANTI WORD*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x5b595f.replyText + "\n" + (_0x5b595f.enabled ? "_Custom words will be filtered (" + _0x5b595f.action + ")_\n" : "_Anti-word disabled_\n") + "" + _0x16705b.length);
+  await _0x3d339e("🚫 *ANTI WORD*\n✅ *Updated*\n" + (_0x5b595f.enabled ? "_Custom words will be filtered (" + _0x5b595f.action + ")_\n" : "_Anti-word disabled_\n") + "" + _0x16705b.length);
 };
 module.exports.enforce = async (_0x231b40, _0x122d02, _0x3ae1b1, _0x4a2e4b) => {
   try {

@@ -35,13 +35,13 @@ module.exports = async _0x577b91 => {
   const _0x12efed = getGroupSettings(_0x3f5b8f);
   const _0x316b04 = parseEnforcerArgs(_0x55aff6, _0x12efed, "antibadword");
   if (_0x316b04.error) {
-    return _0xbf958("🤬 *ANTI BAD WORD*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x316b04.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x12efed.antibadword ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x12efed.antibadwordAction || "warn") + "\n💡 Add words with *.addbadword <word>*\n_Example: .antibadword kick | .antibadword off_\n");
+    return _0xbf958("🤬 *ANTI BAD WORD*\n" + _0x316b04.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x12efed.antibadword ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x12efed.antibadwordAction || "warn") + "\n💡 Add words with *.addbadword <word>*\n_Example: .antibadword kick | .antibadword off_\n");
   }
   saveGroupSettings(_0x3f5b8f, {
     antibadword: _0x316b04.enabled,
     antibadwordAction: _0x316b04.action
   });
-  await _0xbf958("🤬 *ANTI BAD WORD*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x316b04.replyText + "\n" + (_0x316b04.enabled ? "_Bad words from non-admins will be " + (_0x316b04.action === "warn" ? "deleted and warned" : _0x316b04.action === "delete" ? "deleted silently" : _0x316b04.action === "kick" ? "silently kicked" : "deleted and user removed") + "_\n" : "_Bad word filter disabled_\n"));
+  await _0xbf958("🤬 *ANTI BAD WORD*\n✅ *Updated*\n" + (_0x316b04.enabled ? "_Bad words from non-admins will be " + (_0x316b04.action === "warn" ? "deleted and warned" : _0x316b04.action === "delete" ? "deleted silently" : _0x316b04.action === "kick" ? "silently kicked" : "deleted and user removed") + "_\n" : "_Bad word filter disabled_\n"));
 };
 module.exports.enforce = async (_0x23d988, _0x144f49, _0xe29058, _0x22eded) => {
   try {

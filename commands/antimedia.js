@@ -35,13 +35,13 @@ module.exports = async _0x50092a => {
   const _0x47a949 = getGroupSettings(_0x2d29b1);
   const _0x436a69 = parseEnforcerArgs(_0x26afdf, _0x47a949, "antimedia");
   if (_0x436a69.error) {
-    return _0x15b6a0("🎥 *ANTI MEDIA*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x436a69.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x47a949.antimedia ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x47a949.antimediaAction || "warn") + "\nℹ️ _View-once messages are exempt_\n_Example: .antimedia kick | .antimedia off_\n");
+    return _0x15b6a0("🎥 *ANTI MEDIA*\n" + _0x436a69.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x47a949.antimedia ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x47a949.antimediaAction || "warn") + "\nℹ️ _View-once messages are exempt_\n_Example: .antimedia kick | .antimedia off_\n");
   }
   saveGroupSettings(_0x2d29b1, {
     antimedia: _0x436a69.enabled,
     antimediaAction: _0x436a69.action
   });
-  await _0x15b6a0("🎥 *ANTI MEDIA*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x436a69.replyText + "\n" + (_0x436a69.enabled ? "_Media from non-admins will be " + (_0x436a69.action === "warn" ? "warned (3 = kick)" : _0x436a69.action === "delete" ? "silently deleted" : _0x436a69.action === "kick" ? "silently kicked" : "deleted and sender kicked") + "_\n_View-once is exempt_\n" : "_Media is now allowed_\n"));
+  await _0x15b6a0("🎥 *ANTI MEDIA*\n✅ *Updated*\n" + (_0x436a69.enabled ? "_Media from non-admins will be " + (_0x436a69.action === "warn" ? "warned (3 = kick)" : _0x436a69.action === "delete" ? "silently deleted" : _0x436a69.action === "kick" ? "silently kicked" : "deleted and sender kicked") + "_\n_View-once is exempt_\n" : "_Media is now allowed_\n"));
 };
 module.exports.enforce = async (_0x3c01ef, _0x1d47f7, _0x44684a, _0xff562f) => {
   try {

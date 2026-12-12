@@ -37,13 +37,13 @@ module.exports = async _0x20cd6e => {
   const _0x261087 = getGroupSettings(_0x3368f9);
   const _0x9eb2ea = parseEnforcerArgs(_0x31a8c4, _0x261087, KEY);
   if (_0x9eb2ea.error) {
-    return _0x3de79c("🎞️ *ANTI GIF*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x9eb2ea.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x261087[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x261087[KEY + "Action"] || "warn") + "\n_Example: .antigif kick | .antigif off_\n");
+    return _0x3de79c("🎞️ *ANTI GIF*\n" + _0x9eb2ea.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x261087[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x261087[KEY + "Action"] || "warn") + "\n_Example: .antigif kick | .antigif off_\n");
   }
   saveGroupSettings(_0x3368f9, {
     [KEY]: _0x9eb2ea.enabled,
     [KEY + "Action"]: _0x9eb2ea.action
   });
-  await _0x3de79c("🎞️ *ANTI GIF*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x9eb2ea.replyText + "\n" + (_0x9eb2ea.enabled ? "_GIFs from non-admins will be " + actionWord(_0x9eb2ea.action) + "_\n" : "_Anti-GIF disabled_\n"));
+  await _0x3de79c("🎞️ *ANTI GIF*\n✅ *Updated*\n" + (_0x9eb2ea.enabled ? "_GIFs from non-admins will be " + actionWord(_0x9eb2ea.action) + "_\n" : "_Anti-GIF disabled_\n"));
 };
 module.exports.enforce = async (_0x4deef5, _0x5ba0ae, _0x350589, _0xb579ad) => {
   try {

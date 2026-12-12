@@ -37,13 +37,13 @@ module.exports = async _0x968b86 => {
   const _0x1ebfe5 = getGroupSettings(_0x210160);
   const _0x8ca1e7 = parseEnforcerArgs(_0x31c5f8, _0x1ebfe5, KEY);
   if (_0x8ca1e7.error) {
-    return _0x55cd8d("📷 *ANTI PHOTO*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x8ca1e7.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x1ebfe5[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x1ebfe5[KEY + "Action"] || "warn") + "\n_Example: .antiphoto kick | .antiphoto off_\n");
+    return _0x55cd8d("📷 *ANTI PHOTO*\n" + _0x8ca1e7.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x1ebfe5[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x1ebfe5[KEY + "Action"] || "warn") + "\n_Example: .antiphoto kick | .antiphoto off_\n");
   }
   saveGroupSettings(_0x210160, {
     [KEY]: _0x8ca1e7.enabled,
     [KEY + "Action"]: _0x8ca1e7.action
   });
-  await _0x55cd8d("📷 *ANTI PHOTO*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x8ca1e7.replyText + "\n" + (_0x8ca1e7.enabled ? "_Photos from non-admins will be " + actionWord(_0x8ca1e7.action) + "_\n" : "_Anti-photo disabled_\n"));
+  await _0x55cd8d("📷 *ANTI PHOTO*\n✅ *Updated*\n" + (_0x8ca1e7.enabled ? "_Photos from non-admins will be " + actionWord(_0x8ca1e7.action) + "_\n" : "_Anti-photo disabled_\n"));
 };
 module.exports.enforce = async (_0x41a37d, _0x16642f, _0x7a14bd, _0x121fb5) => {
   try {

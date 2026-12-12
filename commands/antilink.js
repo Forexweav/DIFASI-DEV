@@ -45,13 +45,13 @@ module.exports = async _0xaae73f => {
   const _0x7ad0ed = getGroupSettings(_0x293686);
   const _0x252193 = parseEnforcerArgs(_0x10da1a, _0x7ad0ed, "antilink");
   if (_0x252193.error) {
-    return _0x31ec43("🔗 *ANTI LINK*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x252193.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x7ad0ed.antilink ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x7ad0ed.antilinkAction || "warn") + "\n_Example: .antilink kick | .antilink off_\n");
+    return _0x31ec43("🔗 *ANTI LINK*\n" + _0x252193.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x7ad0ed.antilink ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x7ad0ed.antilinkAction || "warn") + "\n_Example: .antilink kick | .antilink off_\n");
   }
   saveGroupSettings(_0x293686, {
     antilink: _0x252193.enabled,
     antilinkAction: _0x252193.action
   });
-  await _0x31ec43("🔗 *ANTI LINK*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x252193.replyText + "\n" + (_0x252193.enabled ? "_Links sent by non-admins will be " + (_0x252193.action === "warn" ? "warned (3 = kick)" : _0x252193.action === "delete" ? "silently deleted" : _0x252193.action === "kick" ? "silently kicked" : "deleted + user kicked") + "_\n" : "_Links are now allowed_\n"));
+  await _0x31ec43("🔗 *ANTI LINK*\n✅ *Updated*\n" + (_0x252193.enabled ? "_Links sent by non-admins will be " + (_0x252193.action === "warn" ? "warned (3 = kick)" : _0x252193.action === "delete" ? "silently deleted" : _0x252193.action === "kick" ? "silently kicked" : "deleted + user kicked") + "_\n" : "_Links are now allowed_\n"));
 };
 module.exports.enforce = async (_0x4424d5, _0x19af3a, _0x106de4, _0x37bd10) => {
   try {

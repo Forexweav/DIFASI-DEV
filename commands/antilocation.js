@@ -37,13 +37,13 @@ module.exports = async _0x558d6e => {
   const _0x548044 = getGroupSettings(_0xa16c86);
   const _0x23588b = parseEnforcerArgs(_0x76b4cd, _0x548044, KEY);
   if (_0x23588b.error) {
-    return _0x282f58("📍 *ANTI LOCATION*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x23588b.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x548044[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x548044[KEY + "Action"] || "warn") + "\n_Example: .antilocation kick | .antilocation off_\n");
+    return _0x282f58("📍 *ANTI LOCATION*\n" + _0x23588b.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x548044[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x548044[KEY + "Action"] || "warn") + "\n_Example: .antilocation kick | .antilocation off_\n");
   }
   saveGroupSettings(_0xa16c86, {
     [KEY]: _0x23588b.enabled,
     [KEY + "Action"]: _0x23588b.action
   });
-  await _0x282f58("📍 *ANTI LOCATION*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x23588b.replyText + "\n" + (_0x23588b.enabled ? "_Locations from non-admins will be " + actionWord(_0x23588b.action) + "_\n" : "_Anti-location disabled_\n"));
+  await _0x282f58("📍 *ANTI LOCATION*\n✅ *Updated*\n" + (_0x23588b.enabled ? "_Locations from non-admins will be " + actionWord(_0x23588b.action) + "_\n" : "_Anti-location disabled_\n"));
 };
 module.exports.enforce = async (_0x3dd325, _0x299500, _0x2606b4, _0x1572fb) => {
   try {

@@ -37,13 +37,13 @@ module.exports = async _0x1bed7b => {
   const _0x2ed07b = getGroupSettings(_0x371837);
   const _0x9b2693 = parseEnforcerArgs(_0x40ac89, _0x2ed07b, KEY);
   if (_0x9b2693.error) {
-    return _0x5cfd6d("🎥 *ANTI VIDEO*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x9b2693.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x2ed07b[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x2ed07b[KEY + "Action"] || "warn") + "\n_Example: .antivideo kick | .antivideo off_\n");
+    return _0x5cfd6d("🎥 *ANTI VIDEO*\n" + _0x9b2693.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x2ed07b[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x2ed07b[KEY + "Action"] || "warn") + "\n_Example: .antivideo kick | .antivideo off_\n");
   }
   saveGroupSettings(_0x371837, {
     [KEY]: _0x9b2693.enabled,
     [KEY + "Action"]: _0x9b2693.action
   });
-  await _0x5cfd6d("🎥 *ANTI VIDEO*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x9b2693.replyText + "\n" + (_0x9b2693.enabled ? "_Videos from non-admins will be " + actionWord(_0x9b2693.action) + "_\n" : "_Anti-video disabled_\n"));
+  await _0x5cfd6d("🎥 *ANTI VIDEO*\n✅ *Updated*\n" + (_0x9b2693.enabled ? "_Videos from non-admins will be " + actionWord(_0x9b2693.action) + "_\n" : "_Anti-video disabled_\n"));
 };
 module.exports.enforce = async (_0x5f3e2c, _0x153b6a, _0x43f756, _0x2f2eae) => {
   try {

@@ -37,13 +37,13 @@ module.exports = async _0x4a899a => {
   const _0x3d2cdd = getGroupSettings(_0x56f8b5);
   const _0x855aca = parseEnforcerArgs(_0x59f35d, _0x3d2cdd, KEY);
   if (_0x855aca.error) {
-    return _0x11e5f7("🎙️ *ANTI VOICE NOTE*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x855aca.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x3d2cdd[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x3d2cdd[KEY + "Action"] || "warn") + "\n_Example: .antivoicenote kick | .antivoicenote off_\n");
+    return _0x11e5f7("🎙️ *ANTI VOICE NOTE*\n" + _0x855aca.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x3d2cdd[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x3d2cdd[KEY + "Action"] || "warn") + "\n_Example: .antivoicenote kick | .antivoicenote off_\n");
   }
   saveGroupSettings(_0x56f8b5, {
     [KEY]: _0x855aca.enabled,
     [KEY + "Action"]: _0x855aca.action
   });
-  await _0x11e5f7("🎙️ *ANTI VOICE NOTE*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x855aca.replyText + "\n" + (_0x855aca.enabled ? "_Voice notes from non-admins will be " + actionWord(_0x855aca.action) + "_\n" : "_Anti-voice-note disabled_\n"));
+  await _0x11e5f7("🎙️ *ANTI VOICE NOTE*\n✅ *Updated*\n" + (_0x855aca.enabled ? "_Voice notes from non-admins will be " + actionWord(_0x855aca.action) + "_\n" : "_Anti-voice-note disabled_\n"));
 };
 module.exports.enforce = async (_0x1dcc1e, _0x26dd1a, _0x3f1e9b, _0x5ec36a) => {
   try {

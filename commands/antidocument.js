@@ -37,13 +37,13 @@ module.exports = async _0x484b00 => {
   const _0x316508 = getGroupSettings(_0x1d1f87);
   const _0x5f2325 = parseEnforcerArgs(_0x437781, _0x316508, KEY);
   if (_0x5f2325.error) {
-    return _0x55469e("📄 *ANTI DOCUMENT*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x5f2325.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x316508[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x316508[KEY + "Action"] || "warn") + "\n_Example: .antidocument kick | .antidocument off_\n");
+    return _0x55469e("📄 *ANTI DOCUMENT*\n" + _0x5f2325.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x316508[KEY] ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x316508[KEY + "Action"] || "warn") + "\n_Example: .antidocument kick | .antidocument off_\n");
   }
   saveGroupSettings(_0x1d1f87, {
     [KEY]: _0x5f2325.enabled,
     [KEY + "Action"]: _0x5f2325.action
   });
-  await _0x55469e("📄 *ANTI DOCUMENT*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x5f2325.replyText + "\n" + (_0x5f2325.enabled ? "_Documents from non-admins will be " + actionWord(_0x5f2325.action) + "_\n" : "_Anti-document disabled_\n"));
+  await _0x55469e("📄 *ANTI DOCUMENT*\n✅ *Updated*\n" + (_0x5f2325.enabled ? "_Documents from non-admins will be " + actionWord(_0x5f2325.action) + "_\n" : "_Anti-document disabled_\n"));
 };
 module.exports.enforce = async (_0x2fcd5f, _0x25e57b, _0x5aaa0c, _0x327046) => {
   try {

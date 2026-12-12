@@ -42,13 +42,13 @@ module.exports = async _0x37641f => {
   const _0x220748 = getGroupSettings(_0x3468f5);
   const _0x57ed61 = parseEnforcerArgs(_0x54cd38, _0x220748, "antilinkgc");
   if (_0x57ed61.error) {
-    return _0x15eba1("🚫 *ANTI GROUP LINK*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x57ed61.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x220748.antilinkgc ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x220748.antilinkgcAction || "warn") + "\n_Example: .antilinkgc kick | .antilinkgc off_\n");
+    return _0x15eba1("🚫 *ANTI GROUP LINK*\n" + _0x57ed61.replyText + "\n*Actions:* warn, delete, remove, kick\n📍 *Current:* " + (_0x220748.antilinkgc ? "ON ✅" : "OFF ❌") + "\n⚙️ *Action:* " + (_0x220748.antilinkgcAction || "warn") + "\n_Example: .antilinkgc kick | .antilinkgc off_\n");
   }
   saveGroupSettings(_0x3468f5, {
     antilinkgc: _0x57ed61.enabled,
     antilinkgcAction: _0x57ed61.action
   });
-  await _0x15eba1("🚫 *ANTI GROUP LINK*\n❌ *I need to be an admin first!*\n_Make me an admin before enabling_\n" + _0x57ed61.replyText + "\n" + (_0x57ed61.enabled ? "_WhatsApp group links sent by non-admins will be " + (_0x57ed61.action === "warn" ? "warned (3 = kick)" : _0x57ed61.action === "delete" ? "silently deleted" : _0x57ed61.action === "kick" ? "silently kicked" : "deleted + user kicked") + "_\n" : "_WhatsApp group links are now allowed_\n"));
+  await _0x15eba1("🚫 *ANTI GROUP LINK*\n✅ *Updated*\n" + (_0x57ed61.enabled ? "_WhatsApp group links sent by non-admins will be " + (_0x57ed61.action === "warn" ? "warned (3 = kick)" : _0x57ed61.action === "delete" ? "silently deleted" : _0x57ed61.action === "kick" ? "silently kicked" : "deleted + user kicked") + "_\n" : "_WhatsApp group links are now allowed_\n"));
 };
 module.exports.enforce = async (_0x1bfcc7, _0x150be5, _0xd8ab90, _0x4ad8af) => {
   try {
