@@ -49,7 +49,7 @@ module.exports = {
   antideleteStatus: true,
   antiedit: true,
   antiViewOnce: "on",
-  menuStyle: 1,
+  menuStyle: parseInt(process.env.MENU_STYLE, 10) || 2,
   menuContext: {
     title: process.env.BOT_NAME || "DIFASI BOT",
     body: "A powerful WhatsApp bot",
