@@ -2,7 +2,7 @@
 
 <img src="assets/readme/banner.gif" alt="╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖" width="100%">
 
-# ╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖
+# ╭┴𝑫𝑰𝑭𝑨𝑺𝑰 𝑩❍𝑻🤖 
 
 **A feature-rich, multi-session WhatsApp bot built on Baileys**
 
