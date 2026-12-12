@@ -589,7 +589,7 @@ class BotManager {
         hour12: true
       });
       const _0x5e2d00 = tokenStore.getPublicUrl();
-      const _0x80a16e = "" + ("        🔸 " + _0x3bc2d9 + "  🔹\n") + "╚═══━───━━━─═══╝\n╔═══━───━━━─═══╗\n" + (" 》Owner : " + _0x5149e6 + "\n") + (" 》BotID : " + _0x19971a + "\n") + (" 》Mode : " + _0x31ad38 + "\n") + (" 》Prefix : " + _0x52b0a8 + "\n") + (" 》Commands : " + _0x363eb4 + "\n") + (" 》Time : " + _0x35daea + "\n") + (process.env.TELEGRAM_URL ? " ■Tele: " + process.env.TELEGRAM_URL : " ■Channel: " + BOT_CHANNEL) + "\n╚═══━───━━━─═══╝";
+      const _0x80a16e = "" + ("        🔸 " + _0x3bc2d9 + "  🔹\n") + "╚═══━───━━━─═══╝\n╔═══━───━━━─═══╗\n" + (" 》Owner : " + _0x5149e6 + "\n") + (" 》BotID : " + _0x19971a + "\n") + (" 》Mode : " + _0x31ad38 + "\n") + (" 》Prefix : " + _0x52b0a8 + "\n") + (" 》Commands : " + _0x363eb4 + "\n") + (" 》Time : " + _0x35daea + "\n") + (" ■Link: " + (process.env.TELEGRAM_URL || "https://linksharing.samsungcloud.com/k1KCB3C4EM8P")) + "\n╚═══━───━━━─═══╝";
       if (_0x2d5902) {
         try {
           await sendInteractive({
