@@ -15,7 +15,7 @@ module.exports = async _0x63bd27 => {
   });
   const _0x619e44 = Date.now() - _0x425cc4;
   await _0x1e62b2.sendMessage(_0x38264b, {
-    text: "🔸 *" + _0x3a13c1 + "* 🔹\n⚡️ *Speed:* " + _0x619e44 + " ms",
+    text: _0x3a13c1 + "\n ║⚡Speed: " + _0x619e44 + " ms\n ╚═════",
     edit: _0x29e3d8.key
   });
 };
