@@ -410,7 +410,7 @@ async function startVanguard(_0x4fd6cd = null, _0x365737, _0x124fe9, _0x40241e =
             second: "2-digit",
             hour12: true
           });
-          const _0x5bdf07 = "" + ("        🔸 " + _0x2ea52a + "  🔹\n") + "╚═══━───━━━─═══╝\n╔═══━───━━━─═══╗\n" + (" 》Owner : " + _0x1c6d7f + "\n") + " 》BotID : master\n" + (" 》Mode : " + _0x33716e + "\n") + (" 》Prefix : " + _0x1c8169 + "\n") + (" 》Commands : " + _0x5d0a89 + "\n") + (" 》Time : " + _0x16dde3 + "\n") + " ■Tele: t.me/vangaurdmdbot\n╚═══━───━━━─═══╝";
+          const _0x5bdf07 = "" + ("        🔸 " + _0x2ea52a + "  🔹\n") + "╚═══━───━━━─═══╝\n╔═══━───━━━─═══╗\n" + (" 》Owner : " + _0x1c6d7f + "\n") + " 》BotID : master\n" + (" 》Mode : " + _0x33716e + "\n") + (" 》Prefix : " + _0x1c8169 + "\n") + (" 》Commands : " + _0x5d0a89 + "\n") + (" 》Time : " + _0x16dde3 + "\n") + " ■Channel: " + BOT_CHANNEL + "\n╚═══━───━━━─═══╝";
           const _0x5496ae = tokenStore.getPublicUrl();
           if (_0xc622a7) {
             try {

@@ -13,6 +13,11 @@ function getPublicUrl() {
   if (cachedUrl) {
     return cachedUrl;
   }
+  const _pub = (process.env.PUBLIC_URL || process.env.RAILWAY_PUBLIC_DOMAIN || "").trim();
+  if (_pub) {
+    cachedUrl = (/^https?:\/\//.test(_pub) ? _pub : "https://" + _pub).replace(/\/*$/, "/");
+    return cachedUrl;
+  }
   const _0x2630cb = process.env.SERVER_PORT || process.env.PORT || 3000;
   let _0x298d44 = "127.0.0.1";
   try {
