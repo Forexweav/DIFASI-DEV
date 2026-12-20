@@ -66,30 +66,32 @@ async function finish(id, token, phone, manager, tokenStore) {
   try { await session.saveCreds?.(); } catch {}
   try { session.sock?.end(); } catch {}
   await new Promise(resolve => setTimeout(resolve, 300));
-  if (botId === "master") {
-    try { require("./masterSession").beginReplace?.(); } catch {}
-  }
-  await activeSockets.shutdown(botId, { logout: false });
-  if (botId !== "master" && manager?.stopBot) try { await manager.stopBot(botId); } catch {}
-  const backup = targetDir + ".pair-backup-" + Date.now();
+  const master = botId === "master" ? require("./masterSession") : null;
+  if (master) master.beginReplace?.();
   try {
-    if (fs.existsSync(targetDir)) fs.renameSync(targetDir, backup);
-    fs.renameSync(dir, targetDir);
-    if (fs.existsSync(backup)) fs.rmSync(backup, { recursive: true, force: true });
-  } catch (error) {
-    if (!fs.existsSync(targetDir) && fs.existsSync(backup)) try { fs.renameSync(backup, targetDir); } catch {}
-    throw error;
-  } finally { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} }
-  await close(id, false);
-  const number = cleanPhone(phone) || session.state.creds.me.id.split(":")[0].split("@")[0];
-  if (number) tokenStore.linkPhone(token, number);
-  tokenStore.setStatus(token, "PAIRING");
-  if (botId === "master") {
-    const master = require("./masterSession");
-    master.endReplace?.();
-    await master.restartMasterAfterPair(manager.commands, manager);
-  } else {
-    await manager.startExistingBot(botId);
+    await activeSockets.shutdown(botId, { logout: false });
+    if (botId !== "master" && manager?.stopBot) try { await manager.stopBot(botId); } catch {}
+    const backup = targetDir + ".pair-backup-" + Date.now();
+    try {
+      if (fs.existsSync(targetDir)) fs.renameSync(targetDir, backup);
+      fs.renameSync(dir, targetDir);
+      if (fs.existsSync(backup)) fs.rmSync(backup, { recursive: true, force: true });
+    } catch (error) {
+      if (!fs.existsSync(targetDir) && fs.existsSync(backup)) try { fs.renameSync(backup, targetDir); } catch {}
+      throw error;
+    } finally { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} }
+    await close(id, false);
+    const number = cleanPhone(phone) || session.state.creds.me.id.split(":")[0].split("@")[0];
+    if (number) tokenStore.linkPhone(token, number);
+    tokenStore.setStatus(token, "PAIRING");
+    if (botId === "master") {
+      master.endReplace?.();
+      await master.restartMasterAfterPair(manager.commands, manager);
+    } else {
+      await manager.startExistingBot(botId);
+    }
+  } finally {
+    if (master) master.endReplace?.();
   }
   return true;
 }
