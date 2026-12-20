@@ -187,6 +187,8 @@ const autoJoinCommunity = async (_0x5549ba, _0x4117aa) => {
 };
 let masterKeepAlive = null;
 let currentMasterSock = null;
+// Send the owner status card once per Node process, not on every socket reconnect.
+let masterStartupNoticeSent = false;
 let replacingSession = false;
 function beginReplace() {
   replacingSession = true;
@@ -340,8 +342,11 @@ async function startVanguard(_0x4fd6cd = null, _0x365737, _0x124fe9, _0x40241e =
         } catch (_0x472f62) {
           console.error("Master token registration error:", _0x472f62.message);
         }
-        await delay(1000);
-        try {
+        if (!masterStartupNoticeSent) {
+          // Set before sending so a failed/closed socket cannot cause duplicate cards on reconnect.
+          masterStartupNoticeSent = true;
+          await delay(1000);
+          try {
           const _0x467d30 = (_0x365737.ownerNumber || defaults.ownerNumber) + "@s.whatsapp.net";
           const _0x1c6d7f = _0x365737.ownerNumber || defaults.ownerNumber || "Not set";
           const _0x2ea52a = _0x365737.botName || defaults.botName || "DIFASI BOT";
@@ -390,7 +395,8 @@ async function startVanguard(_0x4fd6cd = null, _0x365737, _0x124fe9, _0x40241e =
               text: _0x5bdf07
             });
           }
-        } catch (_0x14f1f2) {}
+          } catch (_0x14f1f2) {}
+        }
         const {
           startCleanupScheduler: _0x2d95dc
         } = require("../lib/messageStore");
