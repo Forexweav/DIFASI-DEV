@@ -63,7 +63,7 @@ function createDashboardServer({ manager }) {
         console.error("Pairing completion failed:", error.message);
         tokenStore.setStatus(token, "LOGGEDOUT");
         session.error = error.message;
-        pairing.close(sessionId, true);
+        session.finishing = false;
       });
     }
     return res.json({ success: true, status: "finishing" });
