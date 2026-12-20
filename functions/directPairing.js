@@ -91,6 +91,6 @@ async function finish(id, token, phone, manager, tokenStore) {
   return true;
 }
 function cleanup() {
-  for (const [id, session] of sessions) if (Date.now() - session.createdAt > 240000) close(id, true);
+  for (const [id, session] of sessions) if (!session.finishing && Date.now() - session.createdAt > 240000) close(id, true);
 }
 module.exports = { create, get, finish, close, cleanup };
