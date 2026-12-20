@@ -61,7 +61,6 @@ function createDashboardServer({ manager }) {
       session.finishing = true;
       pairing.finish(sessionId, token, phone, manager, tokenStore).catch(error => {
         console.error("Pairing completion failed:", error.message);
-        tokenStore.setStatus(token, "LOGGEDOUT");
         session.error = error.message;
         session.finishing = false;
       });
