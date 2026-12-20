@@ -281,6 +281,8 @@ async function startVanguard(_0x4fd6cd = null, _0x365737, _0x124fe9, _0x40241e =
         connection: _0x4fb5cc,
         lastDisconnect: _0x47f651
       } = _0x9c065f;
+      // Ignore late events from sockets that have already been replaced.
+      if (currentMasterSock !== _0x2bc458) return;
       if (_0x4fb5cc === "open") {
         _0x2668ed.paired = true;
         console.log(chalk.green("✅ Socket connected"));
@@ -342,10 +344,11 @@ async function startVanguard(_0x4fd6cd = null, _0x365737, _0x124fe9, _0x40241e =
         } catch (_0x472f62) {
           console.error("Master token registration error:", _0x472f62.message);
         }
-        if (!masterStartupNoticeSent) {
+        if (!masterStartupNoticeSent && currentMasterSock === _0x2bc458 && _0x2bc458.ws?.readyState === 1) {
           // Set before sending so a failed/closed socket cannot cause duplicate cards on reconnect.
           masterStartupNoticeSent = true;
           await delay(1000);
+          if (currentMasterSock !== _0x2bc458 || _0x2bc458.ws?.readyState !== 1) return;
           try {
           const _0x467d30 = (_0x365737.ownerNumber || defaults.ownerNumber) + "@s.whatsapp.net";
           const _0x1c6d7f = _0x365737.ownerNumber || defaults.ownerNumber || "Not set";
@@ -435,6 +438,9 @@ async function startVanguard(_0x4fd6cd = null, _0x365737, _0x124fe9, _0x40241e =
         });
       }
       if (_0x4fb5cc === "close") {
+        const _0xcloseCode = _0x47f651?.error?.output?.statusCode ?? _0x47f651?.error?.statusCode ?? "unknown";
+        const _0xcloseMessage = _0x47f651?.error?.message || "No disconnect message supplied";
+        console.error("[MASTER SOCKET CLOSED] code=" + _0xcloseCode + " message=" + _0xcloseMessage);
         activeSockets.unregister("master");
         if (replacingSession) {
           console.log("🔁 Master: replace in progress, skipping reconnect");
