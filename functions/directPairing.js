@@ -93,7 +93,31 @@ async function finish(id, token, phone, manager, tokenStore) {
   }
   return true;
 }
+async function pairForCli(botId, phone, targetDir, onCode) {
+  const session = await create(botId, phone, targetDir);
+  if (session.code && onCode) onCode(session.code);
+  const started = Date.now();
+  while (!session.paired && !session.error && Date.now() - started < 240000) await new Promise(resolve => setTimeout(resolve, 800));
+  if (session.error) { await close(session.id, true); throw new Error(session.error); }
+  if (!session.paired || !session.state.creds?.me?.id) { await close(session.id, true); throw new Error("Pairing timed out or was not completed."); }
+  try { await session.saveCreds?.(); } catch {}
+  try { session.sock?.end(); } catch {}
+  await new Promise(resolve => setTimeout(resolve, 300));
+  fs.mkdirSync(path.dirname(targetDir), { recursive: true });
+  const backup = targetDir + ".pair-backup-" + Date.now();
+  try {
+    if (fs.existsSync(targetDir)) fs.renameSync(targetDir, backup);
+    fs.renameSync(session.dir, targetDir);
+    if (fs.existsSync(backup)) fs.rmSync(backup, { recursive: true, force: true });
+  } catch (error) {
+    if (!fs.existsSync(targetDir) && fs.existsSync(backup)) try { fs.renameSync(backup, targetDir); } catch {}
+    await close(session.id, true);
+    throw error;
+  }
+  await close(session.id, false);
+  return true;
+}
 function cleanup() {
   for (const [id, session] of sessions) if (!session.finishing && Date.now() - session.createdAt > 240000) close(id, true);
 }
-module.exports = { create, get, finish, close, cleanup };
+module.exports = { create, get, finish, close, cleanup, pairForCli };
