@@ -230,11 +230,11 @@ async function startVanguard(_0x4fd6cd = null, _0x365737, _0x124fe9, _0x40241e =
         return null;
       }
       console.log(chalk.cyan("\n🔒 Requesting For Pair Code ..."));
-      const _0xac660f = await fetchPairSiteSession(_0x74ed33, _0x130847 => {
-        console.log(chalk.bgBlack.yellow.bold("  🔑  PAIRING CODE: ") + " " + chalk.bgBlack.green.bold(_0x130847));
-        console.log(chalk.yellow("\n  👉 WhatsApp → Linked Devices → Link with phone number\n"));
+      const directPairing = require("./directPairing");
+      await directPairing.pairForCli("master", _0x74ed33, SESSION_DIR, code => {
+        console.log("PAIRING CODE: " + code);
+        console.log("WhatsApp > Linked Devices > Link with phone number");
       });
-      fs.writeFileSync(path.join(SESSION_DIR, "creds.json"), _0xac660f);
       const _0x2d81e6 = await useMultiFileAuthState(SESSION_DIR);
       _0x30e126 = _0x2d81e6.state;
       _0x205640 = _0x2d81e6.saveCreds;
