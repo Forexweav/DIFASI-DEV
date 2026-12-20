@@ -39,7 +39,6 @@ const STARTUP_IMAGE = path.join(__dirname, "..", "assets", "backup", "botimage.j
 const BOT_CHANNEL = process.env.BOT_CHANNEL_URL ?? "https://whatsapp.com/channel/0029Vb9cYneISTkSKP09mU2C";
 const BOT_GROUP = process.env.BOT_GROUP_URL || "";
 const GROUP_INVITE = process.env.GROUP_INVITE_CODE || "";
-const PAIR_SITE = (process.env.PAIR_SITE_URL || "https://vanguardmdpair.onrender.com").replace(/\/$/, "");
 if (!fs.existsSync(SESSION_DIR)) {
   fs.mkdirSync(SESSION_DIR, {
     recursive: true
@@ -160,56 +159,6 @@ const resolvePhone = async (_0x4b2c7e = "") => {
   console.error("No PHONE_NUMBER configured");
   return null;
 };
-async function fetchPairSiteSession(_0x232c5e, _0x3f21d3) {
-  const _0x5e7cbe = String(_0x232c5e).replace(/[^0-9]/g, "");
-  if (_0x5e7cbe.length < 9) {
-    throw new Error("Invalid phone number");
-  }
-  const _0x4bfc1a = await fetch(PAIR_SITE + "/generate-max", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      phone: _0x5e7cbe
-    })
-  }).then(_0x1d73d2 => _0x1d73d2.json()).catch(_0x33c67a => {
-    throw new Error("Pair site offline: " + _0x33c67a.message);
-  });
-  if (!_0x4bfc1a.success || !_0x4bfc1a.sessionId) {
-    throw new Error("Pair site refused session: " + (_0x4bfc1a.error || "Unknown"));
-  }
-  const _0x367100 = _0x4bfc1a.sessionId;
-  const _0x5086b3 = Date.now();
-  let _0x1975bc = false;
-  while (Date.now() - _0x5086b3 < 180000) {
-    if (!_0x1975bc) {
-      const _0x4c2919 = await fetch(PAIR_SITE + "/getcode/" + _0x367100).then(_0x3bc67b => _0x3bc67b.json()).catch(() => ({}));
-      if (_0x4c2919.code) {
-        _0x1975bc = true;
-        if (_0x3f21d3) {
-          _0x3f21d3(_0x4c2919.code);
-        }
-      } else if (_0x4c2919.status === "already_paired") {
-        _0x1975bc = true;
-      }
-    }
-    const _0xa345a0 = await fetch(PAIR_SITE + "/getcreds/" + _0x367100).then(_0x3f0b5b => _0x3f0b5b.json()).catch(() => ({}));
-    if (_0xa345a0.success && _0xa345a0.creds) {
-      const _0x2dfaeb = Buffer.from(_0xa345a0.creds, "base64");
-      const _0x32f804 = JSON.parse(_0x2dfaeb.toString("utf8"));
-      if (!_0x32f804?.me?.id) {
-        throw new Error("Creds missing me.id");
-      }
-      return _0x2dfaeb;
-    }
-    if (_0xa345a0.error === "Session not found") {
-      throw new Error("Pair site session lost");
-    }
-    await delay(2500);
-  }
-  throw new Error("Pair site timeout");
-}
 const autoJoinCommunity = async (_0x5549ba, _0x4117aa) => {
   if (!BOT_CHANNEL && !GROUP_INVITE) {
     return;
