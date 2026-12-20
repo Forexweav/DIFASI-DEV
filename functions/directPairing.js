@@ -16,7 +16,7 @@ async function create(botId, phone, targetDir) {
   fs.mkdirSync(dir, { recursive: true });
   const { state, saveCreds } = await useMultiFileAuthState(dir);
   const { version } = await fetchLatestBaileysVersion();
-  const session = { id, botId, dir, targetDir, state, sock: null, code: null, qr: null, qrVersion: 0, paired: false, error: null, finishing: false, createdAt: Date.now() };
+  const session = { id, botId, dir, targetDir, state, saveCreds, sock: null, code: null, qr: null, qrVersion: 0, paired: false, error: null, finishing: false, createdAt: Date.now() };
   const sock = makeWASocket({
     version, logger: pino({ level: "silent" }), printQRInTerminal: false,
     browser: Browsers.android("14"),
@@ -63,7 +63,9 @@ async function finish(id, token, phone, manager, tokenStore) {
   if (session.error) throw new Error(session.error);
   if (!session.paired || !session.state.creds?.me?.id) throw new Error("Pairing was not completed. Link the device in WhatsApp and try again.");
   const { botId, dir, targetDir } = session;
-  await close(id, false);
+  try { await session.saveCreds?.(); } catch {}
+  try { session.sock?.end(); } catch {}
+  await new Promise(resolve => setTimeout(resolve, 300));
   if (botId === "master") {
     try { require("./masterSession").beginReplace?.(); } catch {}
   }
@@ -78,6 +80,7 @@ async function finish(id, token, phone, manager, tokenStore) {
     if (!fs.existsSync(targetDir) && fs.existsSync(backup)) try { fs.renameSync(backup, targetDir); } catch {}
     throw error;
   } finally { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} }
+  await close(id, false);
   const number = cleanPhone(phone) || session.state.creds.me.id.split(":")[0].split("@")[0];
   if (number) tokenStore.linkPhone(token, number);
   tokenStore.setStatus(token, "PAIRING");
