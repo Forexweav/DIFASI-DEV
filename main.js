@@ -1795,13 +1795,30 @@ module.exports = async (_0x47707d, _0x2899e0, _0x1109a5 = {}) => {
                   .filter(_0xfile => fs.existsSync(_0xfile));
                 if (_0xautoStickerFiles.length) {
                   const _0xautoStickerFile = _0xautoStickerFiles[Math.floor(Math.random() * _0xautoStickerFiles.length)];
-                  await _0x47707d.sendMessage(_0x5ef235, {
-                    sticker: fs.readFileSync(_0xautoStickerFile)
+                  const _0xautoStickerBuffer = fs.readFileSync(_0xautoStickerFile);
+                  logger.info("[AUTO-STICKER] attempting send", {
+                    chat: _0x5ef235,
+                    sourceMessageId: _0xautoStickerMessageId,
+                    file: path.basename(_0xautoStickerFile),
+                    bytes: _0xautoStickerBuffer.length
+                  });
+                  const _0xautoStickerResult = await _0x47707d.sendMessage(_0x5ef235, {
+                    sticker: _0xautoStickerBuffer
                   }, {
                     quoted: _0x1f86eb
                   });
+                  logger.info("[AUTO-STICKER] sendMessage resolved", {
+                    chat: _0x5ef235,
+                    sourceMessageId: _0xautoStickerMessageId,
+                    returnedMessageId: _0xautoStickerResult?.key?.id || null,
+                    returnedRemoteJid: _0xautoStickerResult?.key?.remoteJid || null
+                  });
                 } else {
-                  logger.warn("Auto sticker reply skipped: saved sticker collection is empty.");
+                  logger.warn("Auto sticker reply skipped: saved sticker collection is empty.", {
+                    chat: _0x5ef235,
+                    registeredMappings: _0xlistSavedStickerMappings().length,
+                    stickerDir: _0xautoStickerDir
+                  });
                 }
               }
             } catch (_0xautoStickerError) {
