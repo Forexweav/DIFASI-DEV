@@ -1783,19 +1783,29 @@ module.exports = async (_0x47707d, _0x2899e0, _0x1109a5 = {}) => {
             try {
               const _0xautoGroupSettings = _0x30208f ? _0x342a1b(_0x5ef235) : {};
               if (!_0xautoGroupSettings.antisticker) {
+                // Search the session directory and repository directory. Railway
+                // session managers can provide a baseDir outside the bot repository.
                 const _0xautoStickerDirs = [
                   path.join(_0x59899d, "assets", "stickers"),
-                  path.join(_0x59899d, "src", "stickers")
+                  path.join(_0x59899d, "src", "stickers"),
+                  path.join(__dirname, "assets", "stickers"),
+                  path.join(__dirname, "src", "stickers")
                 ];
                 const _0xautoStickerFiles = [];
+                const _0xautoStickerSeen = new Set();
                 for (const _0xautoStickerDir of _0xautoStickerDirs) {
-                  if (fs.existsSync(_0xautoStickerDir)) {
-                    for (const _0xautoStickerFile of fs.readdirSync(_0xautoStickerDir)) {
-                      const _0xautoStickerPath = path.join(_0xautoStickerDir, _0xautoStickerFile);
-                      if (/\.webp$/i.test(_0xautoStickerFile) && fs.statSync(_0xautoStickerPath).isFile()) {
+                  try {
+                    if (!fs.existsSync(_0xautoStickerDir)) continue;
+                    for (const _0xautoStickerEntry of fs.readdirSync(_0xautoStickerDir, { withFileTypes: true })) {
+                      if (!_0xautoStickerEntry.isFile() || !/\.webp$/i.test(_0xautoStickerEntry.name)) continue;
+                      const _0xautoStickerPath = path.join(_0xautoStickerDir, _0xautoStickerEntry.name);
+                      if (!_0xautoStickerSeen.has(_0xautoStickerPath)) {
+                        _0xautoStickerSeen.add(_0xautoStickerPath);
                         _0xautoStickerFiles.push(_0xautoStickerPath);
                       }
                     }
+                  } catch (_0xautoStickerDirError) {
+                    logger.warn("Could not read sticker folder " + _0xautoStickerDir + ": " + _0xautoStickerDirError.message);
                   }
                 }
                 if (_0xautoStickerFiles.length) {
