@@ -1773,44 +1773,44 @@ module.exports = async (_0x47707d, _0x2899e0, _0x1109a5 = {}) => {
         // Reply to incoming stickers with one random sticker from the saved collection.
         // Never reply to our own messages, and skip groups where anti-sticker moderation is enabled.
         if (!_0x1368aa && _0x1f86eb.message && _0x1f86eb.message.stickerMessage) {
-          const _0xautoStickerKey = _0x5ef235 + ":" + (_0x1f86eb.key && _0x1f86eb.key.id || "");
-          if (_0xautoStickerKey.endsWith(":") || !autoStickerReplies.has(_0xautoStickerKey)) {
-            if (_0xautoStickerKey !== ":" && !autoStickerReplies.has(_0xautoStickerKey)) {
-              autoStickerReplies.add(_0xautoStickerKey);
-              if (autoStickerReplies.size > 500) {
-                autoStickerReplies.delete(autoStickerReplies.values().next().value);
-              }
-              try {
-                const _0xautoGroupSettings = _0x30208f ? _0x342a1b(_0x5ef235) : {};
-                if (!_0xautoGroupSettings.antisticker) {
-                  const _0xautoStickerDirs = [
-                    path.join(_0x59899d, "assets", "stickers"),
-                    path.join(_0x59899d, "src", "stickers")
-                  ];
-                  const _0xautoStickerFiles = [];
-                  for (const _0xautoStickerDir of _0xautoStickerDirs) {
-                    if (fs.existsSync(_0xautoStickerDir)) {
-                      for (const _0xautoStickerFile of fs.readdirSync(_0xautoStickerDir)) {
-                        if (/\.webp$/i.test(_0xautoStickerFile) && fs.statSync(path.join(_0xautoStickerDir, _0xautoStickerFile)).isFile()) {
-                          _0xautoStickerFiles.push(path.join(_0xautoStickerDir, _0xautoStickerFile));
-                        }
+          const _0xautoStickerMessageId = _0x1f86eb.key && _0x1f86eb.key.id;
+          const _0xautoStickerKey = _0xautoStickerMessageId ? _0x5ef235 + ":" + _0xautoStickerMessageId : null;
+          if (_0xautoStickerKey && !autoStickerReplies.has(_0xautoStickerKey)) {
+            autoStickerReplies.add(_0xautoStickerKey);
+            if (autoStickerReplies.size > 500) {
+              autoStickerReplies.delete(autoStickerReplies.values().next().value);
+            }
+            try {
+              const _0xautoGroupSettings = _0x30208f ? _0x342a1b(_0x5ef235) : {};
+              if (!_0xautoGroupSettings.antisticker) {
+                const _0xautoStickerDirs = [
+                  path.join(_0x59899d, "assets", "stickers"),
+                  path.join(_0x59899d, "src", "stickers")
+                ];
+                const _0xautoStickerFiles = [];
+                for (const _0xautoStickerDir of _0xautoStickerDirs) {
+                  if (fs.existsSync(_0xautoStickerDir)) {
+                    for (const _0xautoStickerFile of fs.readdirSync(_0xautoStickerDir)) {
+                      const _0xautoStickerPath = path.join(_0xautoStickerDir, _0xautoStickerFile);
+                      if (/\.webp$/i.test(_0xautoStickerFile) && fs.statSync(_0xautoStickerPath).isFile()) {
+                        _0xautoStickerFiles.push(_0xautoStickerPath);
                       }
                     }
                   }
-                  if (_0xautoStickerFiles.length) {
-                    const _0xautoStickerFile = _0xautoStickerFiles[Math.floor(Math.random() * _0xautoStickerFiles.length)];
-                    await _0x47707d.sendMessage(_0x5ef235, {
-                      sticker: fs.readFileSync(_0xautoStickerFile)
-                    }, {
-                      quoted: _0x1f86eb
-                    });
-                  } else {
-                    logger.warn("Auto sticker reply skipped: saved sticker collection is empty.");
-                  }
                 }
-              } catch (_0xautoStickerError) {
-                logger.error("Auto sticker reply error: " + _0xautoStickerError.message);
+                if (_0xautoStickerFiles.length) {
+                  const _0xautoStickerFile = _0xautoStickerFiles[Math.floor(Math.random() * _0xautoStickerFiles.length)];
+                  await _0x47707d.sendMessage(_0x5ef235, {
+                    sticker: fs.readFileSync(_0xautoStickerFile)
+                  }, {
+                    quoted: _0x1f86eb
+                  });
+                } else {
+                  logger.warn("Auto sticker reply skipped: saved sticker collection is empty.");
+                }
               }
+            } catch (_0xautoStickerError) {
+              logger.error("Auto sticker reply error: " + _0xautoStickerError.message);
             }
           }
         }
