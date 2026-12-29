@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "lib/stickerCmdHelper.js"
+      - "test/stickerCmdHelper.test.js"
       - ".github/workflows/sticker-storage-checks.yml"
   push:
     branches: [fix/persistent-sticker-storage]
@@ -24,5 +25,7 @@ jobs:
           node-version: "22"
       - name: Check JavaScript syntax
         run: node --check lib/stickerCmdHelper.js
+      - name: Run sticker storage tests
+        run: node --test test/stickerCmdHelper.test.js
       - name: Check patch whitespace
         run: git diff --check
