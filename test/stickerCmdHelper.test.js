@@ -60,3 +60,50 @@ test("local fallback keeps stickers under the bot baseDir", t => {
   context = { baseDir: path.join(os.tmpdir(), "difasi-local-session") };
   assert.equal(helper.getStickerDir(), path.join(os.tmpdir(), "difasi-local-session", "src", "stickers"));
 });
+
+test("registered sticker mapping and file remain available after helper reload", async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "difasi-sticker-restart-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const previous = process.env.STICKER_DATA_DIR;
+  const previousVolume = process.env.RAILWAY_VOLUME_MOUNT_PATH;
+  t.after(() => {
+    if (previous === undefined) delete process.env.STICKER_DATA_DIR;
+    else process.env.STICKER_DATA_DIR = previous;
+    if (previousVolume === undefined) delete process.env.RAILWAY_VOLUME_MOUNT_PATH;
+    else process.env.RAILWAY_VOLUME_MOUNT_PATH = previousVolume;
+  });
+
+  process.env.STICKER_DATA_DIR = path.join(root, "stickers");
+  delete process.env.RAILWAY_VOLUME_MOUNT_PATH;
+  context = { baseDir: path.join(root, "sessions", "bot-one") };
+
+  const message = { message: { stickerMessage: { fileSha256: Buffer.from("unique-test-sha") } } };
+  const registered = await helper.registerSticker({}, message, "ping");
+  assert.deepEqual(registered, { success: true, command: "ping" });
+
+  const stickerDir = helper.getStickerDir();
+  const mappingFile = path.join(stickerDir, "stickers.json");
+  const mappingBeforeRestart = JSON.parse(fs.readFileSync(mappingFile, "utf8"));
+  const stickerFile = path.join(stickerDir, mappingBeforeRestart.ping.file);
+  assert.equal(fs.readFileSync(stickerFile, "utf8"), "test sticker");
+
+  const helperPath = require.resolve("../lib/stickerCmdHelper");
+  delete require.cache[helperPath];
+  const savedLoad = Module._load;
+  Module._load = function(request, parent, isMain) {
+    if (request === "./configContext" && parent?.filename === helperPath) return { get: () => context };
+    if (request === "@whiskeysockets/baileys") return { downloadMediaMessage: async () => Buffer.from("test sticker") };
+    return savedLoad.call(this, request, parent, isMain);
+  };
+  let reloaded;
+  try {
+    reloaded = require("../lib/stickerCmdHelper");
+  } finally {
+    Module._load = savedLoad;
+  }
+
+  assert.equal(reloaded.findCommandBySha(Buffer.from("unique-test-sha").toString("base64")), "ping");
+  assert.equal(reloaded.listMappings().length, 1);
+  assert.equal(fs.readFileSync(path.join(reloaded.getStickerDir(), mappingBeforeRestart.ping.file), "utf8"), "test sticker");
+  assert.equal(reloaded.removeMapping("ping"), true);
+});
