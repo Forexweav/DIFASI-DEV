@@ -11,6 +11,7 @@ on:
     branches: [fix/persistent-sticker-storage]
     paths:
       - "lib/stickerCmdHelper.js"
+      - "test/stickerCmdHelper.test.js"
       - ".github/workflows/sticker-storage-checks.yml"
 
 jobs:
