@@ -41,8 +41,8 @@ test("persistent sticker directory is isolated by each bot baseDir", t => {
   const second = helper.getStickerDir();
 
   assert.notEqual(first, second);
-  assert.equal(first, path.join(root, "stickers", "bot-one"));
-  assert.equal(second, path.join(root, "stickers", "bot-two"));
+  assert.equal(first, path.join(root, "stickers", "bot-bot-one"));
+  assert.equal(second, path.join(root, "stickers", "bot-bot-two"));
 });
 
 test("local fallback keeps stickers under the bot baseDir", t => {
@@ -106,4 +106,24 @@ test("registered sticker mapping and file remain available after helper reload",
   assert.equal(reloaded.listMappings().length, 1);
   assert.equal(fs.readFileSync(path.join(reloaded.getStickerDir(), mappingBeforeRestart.ping.file), "utf8"), "test sticker");
   assert.equal(reloaded.removeMapping("ping"), true);
+});
+
+test("master sticker storage cannot collide with a sub-bot named master", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "difasi-master-stickers-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const previous = process.env.STICKER_DATA_DIR;
+  t.after(() => {
+    if (previous === undefined) delete process.env.STICKER_DATA_DIR;
+    else process.env.STICKER_DATA_DIR = previous;
+  });
+
+  process.env.STICKER_DATA_DIR = path.join(root, "stickers");
+  context = { baseDir: path.join(root, "session"), botName: "master", isMaster: true };
+  const masterDir = helper.getStickerDir();
+  context = { baseDir: path.join(root, "sessions", "master"), botName: "master", isMaster: false };
+  const subBotDir = helper.getStickerDir();
+
+  assert.equal(masterDir, path.join(root, "stickers", "master"));
+  assert.equal(subBotDir, path.join(root, "stickers", "bot-master"));
+  assert.notEqual(masterDir, subBotDir);
 });
