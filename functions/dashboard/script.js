@@ -127,7 +127,7 @@ function pollForCode() {
       return;
     }
     try {
-      const _0x5b6e86 = await fetch("/code/" + currentSessionId);
+      const _0x5b6e86 = await fetch("/code/" + encodeURIComponent(currentSessionId), { headers: { "x-difasi-token": currentToken } });
       const _0x1b6892 = await _0x5b6e86.json();
       if (_0x1b6892.code) {
         _0xf2b90 = true;
@@ -185,7 +185,7 @@ async function pollQr() {
     return;
   }
   try {
-    const _0x4d0703 = await fetch("/qr/" + currentSessionId);
+    const _0x4d0703 = await fetch("/qr/" + encodeURIComponent(currentSessionId), { headers: { "x-difasi-token": currentToken } });
     if (_0x4d0703.status === 202) {
       return;
     }
