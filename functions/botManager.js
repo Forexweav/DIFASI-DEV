@@ -28,6 +28,7 @@ const {
 } = require("./baileysStore");
 const tokenStore = require("./tokenStore");
 const activeSockets = require("./activeSockets");
+const storagePaths = require("./storagePaths");
 const {
   sendInteractive
 } = require("../lib/interactiveControl");
@@ -41,7 +42,7 @@ class BotManager {
     commands: _0x4d9096
   }) {
     this.commands = _0x4d9096;
-    this.sessionsDir = path.join(__dirname, "..", "sessions");
+    this.sessionsDir = storagePaths.SESSIONS_DIR;
     if (!fs.existsSync(this.sessionsDir)) {
       fs.mkdirSync(this.sessionsDir, {
         recursive: true
@@ -65,7 +66,7 @@ class BotManager {
     }
   }
   getModeFilePath() {
-    return path.join(__dirname, "..", "session", "multisesmode.json");
+    return path.join(storagePaths.SESSION_DIR, "multisesmode.json");
   }
   getMode() {
     try {

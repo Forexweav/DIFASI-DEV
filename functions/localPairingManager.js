@@ -10,6 +10,7 @@ const {
   fetchLatestBaileysVersion,
   Browsers
 } = require("@whiskeysockets/baileys");
+const storagePaths = require("./storagePaths");
 
 const MAX_AGE_MS = 3 * 60 * 1000;
 const sessions = new Map();
@@ -117,13 +118,15 @@ async function installSession(session, { manager, commands, tokenStore, activeSo
   await session.saveCreds();
   const isMaster = session.botId === "master";
   const target = isMaster
-    ? path.join(__dirname, "..", "session")
+    ? storagePaths.SESSION_DIR
     : path.join(manager.sessionsDir, session.botId);
   const parent = path.dirname(target);
   const stage = path.join(parent, ".difasi-stage-" + crypto.randomBytes(8).toString("hex"));
   const backup = path.join(parent, ".difasi-backup-" + crypto.randomBytes(8).toString("hex"));
   let oldMoved = false;
   let newInstalled = false;
+  const previousTokenState = tokenStore.getToken(session.token);
+  if (!previousTokenState) throw new Error("DIFASI token disappeared before session installation");
 
   async function waitForStarted() {
     const deadline = Date.now() + 20000;
@@ -190,6 +193,11 @@ async function installSession(session, { manager, commands, tokenStore, activeSo
       }
     } else if (oldMoved) {
       try { await manager.startExistingBot(session.botId); } catch {}
+    }
+    try {
+      tokenStore.restoreTokenState(session.token, previousTokenState);
+    } catch (restoreError) {
+      console.error("[DIFASI pairing] Could not restore previous token state:", restoreError.message);
     }
     throw error;
   } finally {

@@ -29,11 +29,12 @@ const {
 } = require("./baileysStore");
 const tokenStore = require("./tokenStore");
 const activeSockets = require("./activeSockets");
+const storagePaths = require("./storagePaths");
 const {
   sendInteractive
 } = require("../lib/interactiveControl");
-const SESSION_DIR = path.join(__dirname, "..", "session");
-const SESSIONS_DIR = path.join(__dirname, "..", "sessions");
+const SESSION_DIR = storagePaths.SESSION_DIR;
+const SESSIONS_DIR = storagePaths.SESSIONS_DIR;
 const CONFIG_FILE = path.join(__dirname, "..", "data", "config.json");
 const STARTUP_IMAGE = path.join(__dirname, "..", "assets", "backup", "botimage.jpg");
 const BOT_CHANNEL = process.env.BOT_CHANNEL_URL ?? "https://whatsapp.com/channel/0029Vb9cYneISTkSKP09mU2C";

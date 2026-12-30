@@ -5,7 +5,7 @@ const os = require("os");
 const {
   execSync
 } = require("child_process");
-const STORE_FILE = path.join(__dirname, "..", "bots.json");
+const STORE_FILE = require("./storagePaths").TOKEN_STORE_FILE;
 const PANEL_ID = (process.env.P_SERVER_UUID || os.hostname() || "unknown").trim();
 const PANEL_SUFFIX = PANEL_ID.replace(/[^a-zA-Z0-9]/g, "").slice(-6) || "zzzzzz";
 let cachedUrl = null;
@@ -201,6 +201,29 @@ function linkPhone(_0x50bc03, _0x3314fa) {
     ok: true
   };
 }
+function restoreTokenState(token, previousRecord) {
+  const store = load();
+  const current = store.tokens[token];
+  if (!current || !previousRecord || typeof previousRecord !== "object") {
+    return false;
+  }
+
+  if (current.phone && store.phones[current.phone] === token) {
+    delete store.phones[current.phone];
+  }
+
+  const restored = { ...previousRecord };
+  if (restored.phone) {
+    const assignedToken = store.phones[restored.phone];
+    if (assignedToken && assignedToken !== token) {
+      return false;
+    }
+    store.phones[restored.phone] = token;
+  }
+  store.tokens[token] = restored;
+  save(store);
+  return true;
+}
 function deleteToken(_0x1b0a0c) {
   const _0x5a7993 = load();
   if (!_0x5a7993.tokens[_0x1b0a0c]) {
@@ -235,6 +258,7 @@ module.exports = {
   getTokenForPhone: getTokenForPhone,
   setStatus: setStatus,
   linkPhone: linkPhone,
+  restoreTokenState: restoreTokenState,
   deleteToken: deleteToken,
   listTokens: listTokens,
   load: load,
