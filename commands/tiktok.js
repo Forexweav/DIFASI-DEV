@@ -1,4 +1,5 @@
 const axios = require("axios");
+const { assertSafeDownloadUrl } = require("../lib/safeDownloadUrl");
 const config = require("../config");
 const defaults = require("../defaults");
 const TIKTOK_REGEX = /https?:\/\/(?:(?:www|vm|vt|m)\.)?tiktok\.com\/[^\s]+/i;
@@ -124,6 +125,7 @@ module.exports = async _0x5cd55d => {
   const _0x362b5f = config.botName || defaults.botName || "DIFASI BOT";
   try {
     const _0x122d8d = await raceProviders(_0x57b2db);
+    _0x122d8d.videoUrl = assertSafeDownloadUrl(_0x122d8d.videoUrl);
     const _0x251d13 = "🎵 *TikTok Video*\n\n👤 *Nickname:* " + _0x122d8d.author + "\n🌍 *Region:* " + _0x122d8d.region + "\n⏱️ *Duration:* " + _0x122d8d.duration + "\n\n❤️ *Likes:* " + _0x122d8d.stats.likes + "\n💬 *Comments:* " + _0x122d8d.stats.comments + "\n🔁 *Shares:* " + _0x122d8d.stats.shares + "\n👀 *Views:* " + _0x122d8d.stats.views + "\n\n🎧 *Sound:* " + _0x122d8d.music + "\n\n📝 *Caption:*\n" + _0x122d8d.title + "\n\n> _Powered by " + _0x362b5f + "_ 🔥";
     await _0x167601.sendMessage(_0x521058, {
       video: {

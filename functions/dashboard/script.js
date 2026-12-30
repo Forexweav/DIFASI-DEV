@@ -1,4 +1,5 @@
 let currentToken = "";
+let codePoller = null;
 let currentSessionId = "";
 let currentPhone = "";
 let currentPairMode = "phone";
@@ -119,6 +120,7 @@ async function requestPair() {
   });
 }
 function pollForCode() {
+  if (codePoller) clearInterval(codePoller);
   const _0x2163bc = document.getElementById("pairResult");
   _0x2163bc.innerHTML = "<p style=\"color:#555\"><span class=\"inline-spinner\"></span>Waiting for code…</p>";
   let _0xf2b90 = false;
@@ -127,7 +129,7 @@ function pollForCode() {
       return;
     }
     try {
-      const _0x5b6e86 = await fetch("/code/" + currentSessionId);
+      const _0x5b6e86 = await fetch("/code/" + encodeURIComponent(currentSessionId), { headers: { "x-difasi-token": currentToken } });
       const _0x1b6892 = await _0x5b6e86.json();
       if (_0x1b6892.code) {
         _0xf2b90 = true;
@@ -140,6 +142,11 @@ function pollForCode() {
           _0x23b282.addEventListener("click", () => copyText(_0x115711, _0x23b282));
         }
         fireFinish(currentPhone);
+      } else if (_0x1b6892.status === "already_paired") {
+        _0xf2b90 = true;
+        clearInterval(_0x41471c);
+        _0x2163bc.innerHTML = "<p style=\"color:#15803d\">WhatsApp paired. Starting DIFASI…</p>";
+        fireFinish(currentPhone);
       } else if (_0x1b6892.error) {
         _0xf2b90 = true;
         clearInterval(_0x41471c);
@@ -147,6 +154,7 @@ function pollForCode() {
       }
     } catch (_0x5523ea) {}
   }, 3000);
+  codePoller = _0x41471c;
 }
 async function requestPairQr() {
   return withBusy("qrGenBtn", "📱 Generating…", async () => {
@@ -185,7 +193,7 @@ async function pollQr() {
     return;
   }
   try {
-    const _0x4d0703 = await fetch("/qr/" + currentSessionId);
+    const _0x4d0703 = await fetch("/qr/" + encodeURIComponent(currentSessionId), { headers: { "x-difasi-token": currentToken } });
     if (_0x4d0703.status === 202) {
       return;
     }
@@ -227,9 +235,19 @@ function fireFinish(_0x364f5f) {
       sessionId: currentSessionId,
       phone: _0x364f5f || null
     })
-  }).catch(() => {});
+  }).then(async response => {
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Pairing could not be completed");
+    showStatus("✅ DIFASI paired and started successfully.", "success");
+  }).catch(error => {
+    showStatus("Pairing failed: " + error.message, "error");
+  });
 }
 function resetPairUi() {
+  if (codePoller) {
+    clearInterval(codePoller);
+    codePoller = null;
+  }
   if (qrPoller) {
     clearInterval(qrPoller);
     qrPoller = null;

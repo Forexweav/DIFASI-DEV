@@ -1,6 +1,7 @@
 const {
   igdl
 } = require("ruhend-scraper");
+const { assertSafeDownloadUrl } = require("../lib/safeDownloadUrl");
 module.exports = async _0x1ca573 => {
   const {
     sock: _0x4e7309,
@@ -14,7 +15,9 @@ module.exports = async _0x1ca573 => {
     return _0x31955f("❌ Please send an Instagram link!\nExample: .instagram https://instagram.com/reel/...");
   }
   const _0x4f37f9 = /https?:\/\/(?:www\.)?(?:instagram\.com|instagr\.am)\/.+/i;
-  if (!_0x4f37f9.test(_0x474944)) {
+  let _0xinstagramInput;
+  try { _0xinstagramInput = new URL(_0x474944); } catch { return _0x31955f("❌ Invalid Instagram link!"); }
+  if (!_0x4f37f9.test(_0x474944) || _0xinstagramInput.protocol !== "https:" || !["instagram.com", "www.instagram.com", "instagr.am", "www.instagr.am"].includes(_0xinstagramInput.hostname.toLowerCase())) {
     return _0x31955f("❌ Invalid Instagram link!\nPlease send a valid post, reel, or story link.");
   }
   await _0x4e7309.sendMessage(_0x36816b, {
@@ -53,6 +56,7 @@ module.exports = async _0x1ca573 => {
     }
     for (let _0x3fe591 = 0; _0x3fe591 < _0x73efc2.length; _0x3fe591++) {
       const _0x1d2499 = _0x73efc2[_0x3fe591];
+      try { _0x1d2499.url = assertSafeDownloadUrl(_0x1d2499.url); } catch { console.warn("[Instagram] Rejected unsafe media URL"); continue; }
       const _0x1e9a67 = /\.(mp4|mov|webm|avi|mkv)$/i.test(_0x1d2499.url) || _0x1d2499.type === "video" || _0x474944.includes("/reel/") || _0x474944.includes("/tv/");
       try {
         if (_0x1e9a67) {

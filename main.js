@@ -1115,7 +1115,8 @@ module.exports = async (_0x47707d, _0x2899e0, _0x1109a5 = {}) => {
             }
             const _0x24766c = config.status && config.status.view != null ? config.status.view : config.autoViewStatus ?? true;
             const _0x4c8f19 = config.status && config.status.like != null ? config.status.like : config.autoReactStatus ?? true;
-            if (!_0x24766c && !_0x4c8f19) {
+            const _0xautoSaveMode = config.autoSaveStatus ?? defaults.autoSaveStatus ?? "off";
+            if (!_0x24766c && !_0x4c8f19 && (!_0xautoSaveMode || _0xautoSaveMode === "off")) {
               continue;
             }
             await new Promise(_0x69260c => setTimeout(_0x69260c, 30 + Math.random() * 50));
@@ -1132,7 +1133,7 @@ module.exports = async (_0x47707d, _0x2899e0, _0x1109a5 = {}) => {
                 await _0x47707d.sendReceipt(_0x2f9a69, undefined, [_0x5b3769.id], "read");
               } catch (_0xe4171f) {}
             }
-            if (_0x24766c && _0x4c8f19) {
+            if (_0x4c8f19) {
               let _0x11ba25 = config.status && config.status.emojis || config.statusEmojis || [];
               if (!_0x11ba25.length) {
                 _0x11ba25 = require("./lib/emojiBlob.json");
@@ -1762,7 +1763,8 @@ module.exports = async (_0x47707d, _0x2899e0, _0x1109a5 = {}) => {
                   senderNum: _0x534435
                 })) {
                   await _0x2899e0[_0x3bf6c9](_0x20ca9e);
-                  continue;
+                  // Continue through the message pipeline so automatic sticker replies
+                  // can still run after a registered sticker command is dispatched.
                 }
               }
             }

@@ -1,10 +1,9 @@
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
-const axios = require("axios");
 const tokenStore = require("./tokenStore");
 const activeSockets = require("./activeSockets");
-const PAIR_SITE = "https://vanguardmdpair.onrender.com";
+const pairingSessions = require("./localPairingManager");
 function createDashboardServer({
   manager: _0x4932a0
 }) {
@@ -36,223 +35,71 @@ function createDashboardServer({
       dashboard_url: tokenStore.getPublicUrl()
     });
   });
-  _0x56f4f2.post("/pair", async (_0x1e1233, _0x2c7c52) => {
-    const {
-      token: _0x1094be,
-      phone: _0x1be4a8
-    } = _0x1e1233.body;
-    if (!_0x1094be || !_0x1be4a8) {
-      return _0x2c7c52.status(400).json({
-        error: "Token and phone required"
-      });
-    }
-    const _0x3d88c7 = tokenStore.getToken(_0x1094be);
-    if (!_0x3d88c7) {
-      return _0x2c7c52.status(404).json({
-        error: "Token doesn't exist"
-      });
-    }
-    const _0x6e14cc = String(_0x1be4a8).replace(/[^0-9]/g, "");
-    if (!_0x6e14cc || _0x6e14cc.length < 9) {
-      return _0x2c7c52.status(400).json({
-        error: "Invalid phone number"
-      });
-    }
+  _0x56f4f2.post("/pair", async (req, res) => {
+    const { token, phone } = req.body || {};
+    if (!token || !phone) return res.status(400).json({ error: "Token and phone required" });
+    const owner = tokenStore.getToken(token);
+    if (!owner) return res.status(404).json({ error: "Token doesn't exist" });
     try {
-      const {
-        data: _0x704941
-      } = await axios.post(PAIR_SITE + "/generate-max", {
-        phone: _0x6e14cc
-      }, {
-        timeout: 10000
-      });
-      if (!_0x704941.success) {
-        throw new Error("Pairing site rejected request");
-      }
-      return _0x2c7c52.json({
-        success: true,
-        sessionId: _0x704941.sessionId,
-        botId: _0x3d88c7.botId
-      });
-    } catch (_0x1c7677) {
-      return _0x2c7c52.status(502).json({
-        error: "Pairing service unavailable"
-      });
+      return res.json(await pairingSessions.createPairingSession({
+        token, botId: owner.botId, phone, mode: "phone"
+      }));
+    } catch (error) {
+      return res.status(400).json({ error: error.message || "Could not start local pairing" });
     }
   });
-  _0x56f4f2.post("/pair-qr", async (_0x40cfea, _0x31e39a) => {
-    const {
-      token: _0x1dbeb7
-    } = _0x40cfea.body;
-    if (!_0x1dbeb7) {
-      return _0x31e39a.status(400).json({
-        error: "Token required"
-      });
-    }
-    const _0x1c836a = tokenStore.getToken(_0x1dbeb7);
-    if (!_0x1c836a) {
-      return _0x31e39a.status(404).json({
-        error: "Token doesn't exist"
-      });
-    }
+  _0x56f4f2.post("/pair-qr", async (req, res) => {
+    const { token } = req.body || {};
+    if (!token) return res.status(400).json({ error: "Token required" });
+    const owner = tokenStore.getToken(token);
+    if (!owner) return res.status(404).json({ error: "Token doesn't exist" });
     try {
-      const {
-        data: _0x46e978
-      } = await axios.post(PAIR_SITE + "/generate-qr-max", {}, {
-        timeout: 10000
-      });
-      if (!_0x46e978.success) {
-        throw new Error("Pairing site rejected request");
-      }
-      return _0x31e39a.json({
-        success: true,
-        sessionId: _0x46e978.sessionId,
-        botId: _0x1c836a.botId
-      });
-    } catch (_0x71c1) {
-      return _0x31e39a.status(502).json({
-        error: "Pairing service unavailable"
-      });
+      return res.json(await pairingSessions.createPairingSession({
+        token, botId: owner.botId, mode: "qr"
+      }));
+    } catch (error) {
+      return res.status(502).json({ error: error.message || "Could not start local QR pairing" });
     }
   });
-  _0x56f4f2.get("/code/:sessionId", async (_0x38ad8c, _0x2d0578) => {
-    try {
-      const {
-        data: _0x1bed29
-      } = await axios.get(PAIR_SITE + "/getcode/" + _0x38ad8c.params.sessionId, {
-        timeout: 8000
-      });
-      return _0x2d0578.json(_0x1bed29);
-    } catch (_0x3ffaeb) {
-      return _0x2d0578.status(502).json({
-        error: "Pairing service unavailable"
-      });
+  _0x56f4f2.get("/code/:sessionId", async (req, res) => {
+    const session = pairingSessions.getSession(req.params.sessionId, req.get("x-difasi-token"));
+    const owner = req.get("x-difasi-token") && tokenStore.getToken(req.get("x-difasi-token"));
+    if (!session || !owner || owner.botId !== session.botId || session.mode !== "phone") {
+      return res.status(403).json({ error: "Invalid or expired pairing session" });
     }
+    return res.json(await pairingSessions.readStatus(session));
   });
-  _0x56f4f2.get("/qr/:sessionId", async (_0x33048e, _0x4cab07) => {
-    try {
-      const {
-        data: _0x37abb1
-      } = await axios.get(PAIR_SITE + "/getqr/" + _0x33048e.params.sessionId, {
-        timeout: 8000
-      });
-      return _0x4cab07.json(_0x37abb1);
-    } catch (_0x5a10ac) {
-      return _0x4cab07.status(502).json({
-        error: "Pairing service unavailable"
-      });
+  _0x56f4f2.get("/qr/:sessionId", async (req, res) => {
+    const session = pairingSessions.getSession(req.params.sessionId, req.get("x-difasi-token"));
+    const owner = req.get("x-difasi-token") && tokenStore.getToken(req.get("x-difasi-token"));
+    if (!session || !owner || owner.botId !== session.botId || session.mode !== "qr") {
+      return res.status(403).json({ error: "Invalid or expired pairing session" });
     }
+    return res.json(await pairingSessions.readStatus(session));
   });
-  _0x56f4f2.post("/finish", async (_0x5d6e75, _0x17757d) => {
-    const {
-      token: _0x13fb3b,
-      sessionId: _0x213287,
-      phone: _0x5311ae
-    } = _0x5d6e75.body;
-    if (!_0x13fb3b || !_0x213287) {
-      return _0x17757d.status(400).json({
-        error: "Missing fields"
-      });
+  _0x56f4f2.post("/finish", async (req, res) => {
+    const { token, sessionId } = req.body || {};
+    if (!token || !sessionId) return res.status(400).json({ error: "Missing fields" });
+    const owner = tokenStore.getToken(token);
+    if (!owner) return res.status(404).json({ error: "Token does not exist" });
+    const session = pairingSessions.getSession(sessionId, token);
+    if (!session || session.botId !== owner.botId) {
+      return res.status(403).json({ error: "Invalid or expired pairing session" });
     }
-    const _0x1e70e2 = tokenStore.getToken(_0x13fb3b);
-    if (!_0x1e70e2) {
-      return _0x17757d.status(404).json({
-        error: "Token does not exist"
+    try {
+      const result = await pairingSessions.installSession(session, {
+        manager: _0x4932a0,
+        commands: _0x4932a0.commands,
+        tokenStore,
+        activeSockets
       });
+      pairingSessions.remove(sessionId);
+      return res.json(result);
+    } catch (error) {
+      pairingSessions.remove(sessionId);
+      try { tokenStore.setStatus(token, "LOGGEDOUT"); } catch {}
+      return res.status(409).json({ error: error.message || "Pairing could not be completed" });
     }
-    const _0x375d42 = _0x5311ae ? String(_0x5311ae).replace(/[^0-9]/g, "") : null;
-    const _0x203494 = _0x1e70e2.botId === "master";
-    const _0x329b0c = _0x203494 ? path.join(__dirname, "..", "session") : path.join(_0x4932a0.sessionsDir, _0x1e70e2.botId);
-    (async () => {
-      const _0x1e1d00 = Date.now();
-      const _0x548796 = 180000;
-      while (Date.now() - _0x1e1d00 < _0x548796) {
-        await new Promise(_0x38dad0 => setTimeout(_0x38dad0, 4000));
-        try {
-          const {
-            data: _0xb418ad
-          } = await axios.get(PAIR_SITE + "/getcreds/" + _0x213287, {
-            timeout: 8000
-          });
-          if (!_0xb418ad?.success || !_0xb418ad.creds) {
-            continue;
-          }
-          const _0x2b6237 = JSON.parse(Buffer.from(_0xb418ad.creds, "base64").toString("utf8"));
-          const _0x43b2bc = _0x2b6237?.me?.id ? _0x2b6237.me.id.split(":")[0].split("@")[0] : null;
-          const _0x27d1df = _0x375d42 || _0x43b2bc;
-          if (_0x203494) {
-            try {
-              const _0x3cafa3 = require("./masterSession");
-              if (typeof _0x3cafa3.beginReplace === "function") {
-                _0x3cafa3.beginReplace();
-              }
-            } catch (_0x377356) {}
-            await activeSockets.shutdown("master", {
-              logout: true
-            });
-            await new Promise(_0x66794e => setTimeout(_0x66794e, 2000));
-            try {
-              const _0xc86c06 = require("./masterSession");
-              if (typeof _0xc86c06.endReplace === "function") {
-                _0xc86c06.endReplace();
-              }
-            } catch (_0xcc1ebf) {}
-          } else if (_0x4932a0.bots.has(_0x1e70e2.botId)) {
-            try {
-              await _0x4932a0.logoutBot(_0x1e70e2.botId);
-            } catch (_0x52f663) {}
-          } else {
-            await activeSockets.shutdown(_0x1e70e2.botId, {
-              logout: true
-            });
-            try {
-              fs.rmSync(_0x329b0c, {
-                recursive: true,
-                force: true
-              });
-            } catch (_0xe1d4a5) {}
-          }
-          try {
-            fs.rmSync(_0x329b0c, {
-              recursive: true,
-              force: true
-            });
-          } catch (_0x599ba2) {}
-          fs.mkdirSync(_0x329b0c, {
-            recursive: true
-          });
-          fs.writeFileSync(path.join(_0x329b0c, "creds.json"), JSON.stringify(_0x2b6237, null, 2));
-          if (_0x27d1df) {
-            tokenStore.linkPhone(_0x13fb3b, _0x27d1df);
-          }
-          try {
-            tokenStore.setStatus(_0x13fb3b, "PAIRING");
-          } catch (_0x304774) {}
-          await new Promise(_0x58b83d => setTimeout(_0x58b83d, 1000));
-          if (_0x203494) {
-            try {
-              const {
-                restartMasterAfterPair: _0x40b110
-              } = require("./masterSession");
-              await _0x40b110(_0x4932a0.commands, _0x4932a0);
-            } catch (_0x4ee22e) {
-              console.error("Master restart error:", _0x4ee22e.message);
-            }
-          } else {
-            try {
-              await _0x4932a0.startExistingBot(_0x1e70e2.botId);
-            } catch (_0x2bd48d) {}
-          }
-          return;
-        } catch (_0x577803) {}
-      }
-      try {
-        tokenStore.setStatus(_0x13fb3b, "LOGGEDOUT");
-      } catch (_0x570e23) {}
-    })();
-    return _0x17757d.json({
-      success: true
-    });
   });
   return _0x56f4f2;
 }

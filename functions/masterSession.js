@@ -29,17 +29,18 @@ const {
 } = require("./baileysStore");
 const tokenStore = require("./tokenStore");
 const activeSockets = require("./activeSockets");
+const storagePaths = require("./storagePaths");
 const {
   sendInteractive
 } = require("../lib/interactiveControl");
-const SESSION_DIR = path.join(__dirname, "..", "session");
-const SESSIONS_DIR = path.join(__dirname, "..", "sessions");
+const SESSION_DIR = storagePaths.SESSION_DIR;
+const SESSIONS_DIR = storagePaths.SESSIONS_DIR;
 const CONFIG_FILE = path.join(__dirname, "..", "data", "config.json");
 const STARTUP_IMAGE = path.join(__dirname, "..", "assets", "backup", "botimage.jpg");
 const BOT_CHANNEL = process.env.BOT_CHANNEL_URL ?? "https://whatsapp.com/channel/0029Vb9cYneISTkSKP09mU2C";
 const BOT_GROUP = process.env.BOT_GROUP_URL || "";
 const GROUP_INVITE = process.env.GROUP_INVITE_CODE || "";
-const PAIR_SITE = (process.env.PAIR_SITE_URL || "https://vanguardmdpair.onrender.com").replace(/\/$/, "");
+
 if (!fs.existsSync(SESSION_DIR)) {
   fs.mkdirSync(SESSION_DIR, {
     recursive: true
@@ -160,55 +161,63 @@ const resolvePhone = async (_0x4b2c7e = "") => {
   console.error("No PHONE_NUMBER configured");
   return null;
 };
-async function fetchPairSiteSession(_0x232c5e, _0x3f21d3) {
-  const _0x5e7cbe = String(_0x232c5e).replace(/[^0-9]/g, "");
-  if (_0x5e7cbe.length < 9) {
-    throw new Error("Invalid phone number");
-  }
-  const _0x4bfc1a = await fetch(PAIR_SITE + "/generate-max", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
+async function fetchPairSiteSession(phone, onCode, authState, saveCreds) {
+  const number = cleanPhone(phone);
+  if (number.length < 9) throw new Error("Invalid phone number");
+  const { version } = await fetchLatestBaileysVersion();
+  const pairingSock = makeWASocket({
+    version,
+    logger: pino({ level: "fatal" }),
+    printQRInTerminal: false,
+    browser: Browsers.android("14"),
+    auth: {
+      creds: authState.creds,
+      keys: makeCacheableSignalKeyStore(authState.keys, pino({ level: "fatal" }))
     },
-    body: JSON.stringify({
-      phone: _0x5e7cbe
-    })
-  }).then(_0x1d73d2 => _0x1d73d2.json()).catch(_0x33c67a => {
-    throw new Error("Pair site offline: " + _0x33c67a.message);
+    markOnlineOnConnect: false,
+    syncFullHistory: false,
+    connectTimeoutMs: 60000,
+    defaultQueryTimeoutMs: 60000,
+    keepAliveIntervalMs: 10000
   });
-  if (!_0x4bfc1a.success || !_0x4bfc1a.sessionId) {
-    throw new Error("Pair site refused session: " + (_0x4bfc1a.error || "Unknown"));
-  }
-  const _0x367100 = _0x4bfc1a.sessionId;
-  const _0x5086b3 = Date.now();
-  let _0x1975bc = false;
-  while (Date.now() - _0x5086b3 < 180000) {
-    if (!_0x1975bc) {
-      const _0x4c2919 = await fetch(PAIR_SITE + "/getcode/" + _0x367100).then(_0x3bc67b => _0x3bc67b.json()).catch(() => ({}));
-      if (_0x4c2919.code) {
-        _0x1975bc = true;
-        if (_0x3f21d3) {
-          _0x3f21d3(_0x4c2919.code);
+  let codeRequested = false;
+  let pairingError = null;
+  pairingSock.ev.on("creds.update", saveCreds);
+  pairingSock.ev.on("connection.update", async update => {
+    if (!codeRequested && (update.connection === "connecting" || update.qr)) {
+      codeRequested = true;
+      try {
+        await delay(1500);
+        if (!pairingSock.authState?.creds?.registered) {
+          const code = await pairingSock.requestPairingCode(number);
+          if (onCode) onCode(code);
         }
-      } else if (_0x4c2919.status === "already_paired") {
-        _0x1975bc = true;
+      } catch (error) {
+        pairingError = error;
       }
     }
-    const _0xa345a0 = await fetch(PAIR_SITE + "/getcreds/" + _0x367100).then(_0x3f0b5b => _0x3f0b5b.json()).catch(() => ({}));
-    if (_0xa345a0.success && _0xa345a0.creds) {
-      const _0x2dfaeb = Buffer.from(_0xa345a0.creds, "base64");
-      const _0x32f804 = JSON.parse(_0x2dfaeb.toString("utf8"));
-      if (!_0x32f804?.me?.id) {
-        throw new Error("Creds missing me.id");
+    if (update.connection === "close" && !pairingSock.authState?.creds?.registered) {
+      pairingError = update.lastDisconnect?.error || new Error("WhatsApp connection closed before pairing completed");
+    }
+  });
+  try {
+    const deadline = Date.now() + 180000;
+    while (Date.now() < deadline) {
+      const creds = pairingSock.authState?.creds;
+      if (creds?.registered === true && creds?.me?.id) {
+        await saveCreds();
+        const saved = fs.readFileSync(path.join(SESSION_DIR, "creds.json"));
+        return saved;
       }
-      return _0x2dfaeb;
+      if (pairingError) throw new Error("Native WhatsApp pairing failed: " + (pairingError.message || "connection closed"));
+      await delay(500);
     }
-    if (_0xa345a0.error === "Session not found") {
-      throw new Error("Pair site session lost");
-    }
-    await delay(2500);
+    throw new Error("Native WhatsApp pairing timed out");
+  } finally {
+    try { pairingSock.ws?.close(); } catch {}
+    try { pairingSock.end(); } catch {}
+    try { pairingSock.ev.removeAllListeners(); } catch {}
   }
-  throw new Error("Pair site timeout");
 }
 const autoJoinCommunity = async (_0x5549ba, _0x4117aa) => {
   if (!BOT_CHANNEL && !GROUP_INVITE) {
@@ -284,7 +293,7 @@ async function startVanguard(_0x4fd6cd = null, _0x365737, _0x124fe9, _0x40241e =
       const _0xac660f = await fetchPairSiteSession(_0x74ed33, _0x130847 => {
         console.log(chalk.bgBlack.yellow.bold("  🔑  PAIRING CODE: ") + " " + chalk.bgBlack.green.bold(_0x130847));
         console.log(chalk.yellow("\n  👉 WhatsApp → Linked Devices → Link with phone number\n"));
-      });
+      }, _0x30e126, _0x205640);
       fs.writeFileSync(path.join(SESSION_DIR, "creds.json"), _0xac660f);
       const _0x2d81e6 = await useMultiFileAuthState(SESSION_DIR);
       _0x30e126 = _0x2d81e6.state;
