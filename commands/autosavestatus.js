@@ -33,5 +33,5 @@ module.exports = async _0x38b04a => {
     contacts: "✅ *CONTACTS* — Only saved contacts forwarded",
     group: "✅ *GROUP* — Only group mentions forwarded"
   };
-  await _0x107e89("📸 *AUTO SAVE STATUS*\n📍 *Current:* ✅ *Mode:* NUMBERS\n📱 *Tracking:* " + _0x39a741[_0x312fa6] + "\n");
+  await _0x107e89("📸 *AUTO SAVE STATUS*\n📍 *Current:* " + _0x312fa6.toUpperCase() + "\n📱 *Tracking:* " + _0x39a741[_0x312fa6] + "\n");
 };
