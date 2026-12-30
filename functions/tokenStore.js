@@ -208,16 +208,18 @@ function restoreTokenState(token, previousRecord) {
     return false;
   }
 
-  if (current.phone && store.phones[current.phone] === token) {
-    delete store.phones[current.phone];
-  }
-
   const restored = { ...previousRecord };
   if (restored.phone) {
     const assignedToken = store.phones[restored.phone];
     if (assignedToken && assignedToken !== token) {
       return false;
     }
+  }
+
+  if (current.phone && store.phones[current.phone] === token) {
+    delete store.phones[current.phone];
+  }
+  if (restored.phone) {
     store.phones[restored.phone] = token;
   }
   store.tokens[token] = restored;
