@@ -114,6 +114,7 @@ async function installSession(session, { manager, commands, tokenStore, activeSo
   const creds = await waitUntilPaired(session);
   if (session.claimed) throw new Error("Pairing session already claimed");
   session.claimed = true;
+  await session.saveCreds();
   const isMaster = session.botId === "master";
   const target = isMaster
     ? path.join(__dirname, "..", "session")
@@ -189,14 +190,6 @@ function remove(sessionId) {
   return true;
 }
 
-function claim(sessionId, token, botId) {
-  const session = getSession(sessionId, token);
-  if (!session || session.botId !== botId || session.claimed) return null;
-  session.claimed = true;
-  session.claimed = false;
-  return session;
-}
-
 function cleanupExpired() {
   for (const [id, session] of sessions) {
     if (session.expiresAt <= Date.now()) remove(id);
@@ -210,6 +203,5 @@ module.exports = {
   getSession,
   readStatus,
   installSession,
-  remove,
-  claim
+  remove
 };
