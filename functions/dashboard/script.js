@@ -1,4 +1,5 @@
 let currentToken = "";
+let codePoller = null;
 let currentSessionId = "";
 let currentPhone = "";
 let currentPairMode = "phone";
@@ -119,6 +120,7 @@ async function requestPair() {
   });
 }
 function pollForCode() {
+  if (codePoller) clearInterval(codePoller);
   const _0x2163bc = document.getElementById("pairResult");
   _0x2163bc.innerHTML = "<p style=\"color:#555\"><span class=\"inline-spinner\"></span>Waiting for code…</p>";
   let _0xf2b90 = false;
@@ -147,6 +149,7 @@ function pollForCode() {
       }
     } catch (_0x5523ea) {}
   }, 3000);
+  codePoller = _0x41471c;
 }
 async function requestPairQr() {
   return withBusy("qrGenBtn", "📱 Generating…", async () => {
@@ -230,6 +233,10 @@ function fireFinish(_0x364f5f) {
   }).catch(() => {});
 }
 function resetPairUi() {
+  if (codePoller) {
+    clearInterval(codePoller);
+    codePoller = null;
+  }
   if (qrPoller) {
     clearInterval(qrPoller);
     qrPoller = null;
