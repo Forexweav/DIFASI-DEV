@@ -142,6 +142,11 @@ function pollForCode() {
           _0x23b282.addEventListener("click", () => copyText(_0x115711, _0x23b282));
         }
         fireFinish(currentPhone);
+      } else if (_0x1b6892.status === "already_paired") {
+        _0xf2b90 = true;
+        clearInterval(_0x41471c);
+        _0x2163bc.innerHTML = "<p style=\"color:#15803d\">WhatsApp paired. Starting DIFASI…</p>";
+        fireFinish(currentPhone);
       } else if (_0x1b6892.error) {
         _0xf2b90 = true;
         clearInterval(_0x41471c);
@@ -230,7 +235,13 @@ function fireFinish(_0x364f5f) {
       sessionId: currentSessionId,
       phone: _0x364f5f || null
     })
-  }).catch(() => {});
+  }).then(async response => {
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Pairing could not be completed");
+    showStatus("✅ DIFASI paired and started successfully.", "success");
+  }).catch(error => {
+    showStatus("Pairing failed: " + error.message, "error");
+  });
 }
 function resetPairUi() {
   if (codePoller) {
