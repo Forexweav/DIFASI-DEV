@@ -112,7 +112,7 @@ module.exports = async _0x2758e0 => {
   }
   let _0xfacebookInput;
   try { _0xfacebookInput = new URL(_0x2be06c); } catch { return _0x8fd713("❌ Invalid Facebook link!"); }
-  if (_0xfacebookInput.protocol !== "https:" || !/(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$/i.test(_0xfacebookInput.hostname)) {
+  if (_0xfacebookInput.protocol !== "https:" || !/(^|\.)facebook\.com$|(^|\.)fb\.watch$/i.test(_0xfacebookInput.hostname)) {
     return _0x8fd713("❌ That is not a Facebook link!");
   }
   await _0x8fd713("⏳ *Downloading Facebook video...*");
