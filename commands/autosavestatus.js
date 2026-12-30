@@ -13,7 +13,7 @@ module.exports = async _0x38b04a => {
   if (!_0x312fa6) {
     const _0x12f6fa = config.autoSaveStatus ?? defaults.autoSaveStatus ?? "off";
     const _0x4697fb = config.autoSaveStatusNumbers ?? [];
-    return _0x107e89("📸 *AUTO SAVE STATUS*\n📍 *Current:* ✅ *Mode:* NUMBERS\n📱 *Tracking:* " + _0x12f6fa.toUpperCase() + "\n" + (_0x4697fb.length ? "📱 *Numbers:* " + _0x4697fb.join(", ") + "\n" : "") + "*Usage:*\n.autosavestatus off\n.autosavestatus all\n.autosavestatus contacts\n.autosavestatus group\n.autosavestatus 256787287967\n.autosavestatus 256787...,256745...\n");
+    return _0x107e89("📸 *AUTO SAVE STATUS*\n📍 *Current:* " + _0x12f6fa.toUpperCase() + "\n" + (_0x4697fb.length ? "📱 *Numbers:* " + _0x4697fb.join(", ") + "\n" : "") + "*Usage:*\n.autosavestatus off\n.autosavestatus all\n.autosavestatus contacts\n.autosavestatus group\n.autosavestatus 256787287967\n.autosavestatus 256787...,256745...\n");
   }
   if (/^[0-9,]+$/.test(_0x312fa6)) {
     const _0x594c74 = _0x312fa6.split(",").map(_0x2f2318 => _0x2f2318.replace(/[^0-9]/g, "").trim()).filter(Boolean);
