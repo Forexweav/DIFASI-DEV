@@ -151,6 +151,7 @@ async function installSession(session, { manager, commands, tokenStore, activeSo
     if (isMaster) {
       const master = require("./masterSession");
       await master.restartMasterAfterPair(commands, manager);
+      master.endReplace?.();
     } else {
       await manager.startExistingBot(session.botId);
     }
