@@ -4,6 +4,7 @@ const fs = require("fs");
 const axios = require("axios");
 const tokenStore = require("./tokenStore");
 const activeSockets = require("./activeSockets");
+const pairingSessions = require("./pairingSessionStore");
 const PAIR_SITE = "https://vanguardmdpair.onrender.com";
 function createDashboardServer({
   manager: _0x4932a0
@@ -66,9 +67,10 @@ function createDashboardServer({
       }, {
         timeout: 10000
       });
-      if (!_0x704941.success) {
+      if (!_0x704941.success || typeof _0x704941.sessionId !== "string" || !_0x704941.sessionId) {
         throw new Error("Pairing site rejected request");
       }
+      pairingSessions.register(_0x704941.sessionId, _0x1094be, _0x3d88c7.botId);
       return _0x2c7c52.json({
         success: true,
         sessionId: _0x704941.sessionId,
@@ -101,9 +103,10 @@ function createDashboardServer({
       } = await axios.post(PAIR_SITE + "/generate-qr-max", {}, {
         timeout: 10000
       });
-      if (!_0x46e978.success) {
+      if (!_0x46e978.success || typeof _0x46e978.sessionId !== "string" || !_0x46e978.sessionId) {
         throw new Error("Pairing site rejected request");
       }
+      pairingSessions.register(_0x46e978.sessionId, _0x1dbeb7, _0x1c836a.botId);
       return _0x31e39a.json({
         success: true,
         sessionId: _0x46e978.sessionId,
@@ -116,6 +119,9 @@ function createDashboardServer({
     }
   });
   _0x56f4f2.get("/code/:sessionId", async (_0x38ad8c, _0x2d0578) => {
+    if (!pairingSessions.get(_0x38ad8c.params.sessionId, _0x38ad8c.get("x-difasi-token"))) {
+      return _0x2d0578.status(403).json({ error: "Invalid or expired pairing session" });
+    }
     try {
       const {
         data: _0x1bed29
@@ -130,6 +136,9 @@ function createDashboardServer({
     }
   });
   _0x56f4f2.get("/qr/:sessionId", async (_0x33048e, _0x4cab07) => {
+    if (!pairingSessions.get(_0x33048e.params.sessionId, _0x33048e.get("x-difasi-token"))) {
+      return _0x4cab07.status(403).json({ error: "Invalid or expired pairing session" });
+    }
     try {
       const {
         data: _0x37abb1
@@ -159,6 +168,10 @@ function createDashboardServer({
       return _0x17757d.status(404).json({
         error: "Token does not exist"
       });
+    }
+    const _0xpairingSession = pairingSessions.claim(_0x213287, _0x13fb3b, _0x1e70e2.botId);
+    if (!_0xpairingSession) {
+      return _0x17757d.status(403).json({ error: "Invalid, expired, or already-finished pairing session" });
     }
     const _0x375d42 = _0x5311ae ? String(_0x5311ae).replace(/[^0-9]/g, "") : null;
     const _0x203494 = _0x1e70e2.botId === "master";
@@ -222,6 +235,7 @@ function createDashboardServer({
             recursive: true
           });
           fs.writeFileSync(path.join(_0x329b0c, "creds.json"), JSON.stringify(_0x2b6237, null, 2));
+          pairingSessions.remove(_0x213287);
           if (_0x27d1df) {
             tokenStore.linkPhone(_0x13fb3b, _0x27d1df);
           }
@@ -246,6 +260,7 @@ function createDashboardServer({
           return;
         } catch (_0x577803) {}
       }
+      pairingSessions.remove(_0x213287);
       try {
         tokenStore.setStatus(_0x13fb3b, "LOGGEDOUT");
       } catch (_0x570e23) {}
