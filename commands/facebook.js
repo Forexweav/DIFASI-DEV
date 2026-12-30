@@ -12,7 +12,7 @@ const resolveUrl = async _0x32e1ee => {
     const _0x26222e = await axios.get(_0x32e1ee, {
       timeout: 20000,
       maxRedirects: 5,
-      beforeRedirect: options => assertSafeDownloadUrl(options.href),
+      beforeRedirect: options => assertSafeDownloadUrl(options.href || (options.protocol + "//" + options.hostname + options.path)),
       headers: {
         "User-Agent": "Mozilla/5.0"
       }
@@ -150,7 +150,7 @@ module.exports = async _0x2758e0 => {
         maxContentLength: 83886080,
         maxBodyLength: 83886080,
         maxRedirects: 5,
-        beforeRedirect: options => assertSafeDownloadUrl(options.href),
+        beforeRedirect: options => assertSafeDownloadUrl(options.href || (options.protocol + "//" + options.hostname + options.path)),
         headers: {
           "User-Agent": "Mozilla/5.0",
           Referer: "https://www.facebook.com/"
