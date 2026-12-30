@@ -1,4 +1,5 @@
 const axios = require("axios");
+const { assertSafeDownloadUrl } = require("../lib/safeDownloadUrl");
 const AXIOS_OPTS = {
   timeout: 20000,
   headers: {
@@ -10,7 +11,8 @@ const resolveUrl = async _0x32e1ee => {
   try {
     const _0x26222e = await axios.get(_0x32e1ee, {
       timeout: 20000,
-      maxRedirects: 10,
+      maxRedirects: 5,
+      beforeRedirect: options => assertSafeDownloadUrl(options.href),
       headers: {
         "User-Agent": "Mozilla/5.0"
       }
@@ -108,7 +110,9 @@ module.exports = async _0x2758e0 => {
   if (!_0x2be06c) {
     return _0x8fd713("📘 *FACEBOOK DOWNLOADER*\n_Usage: .facebook <facebook link>_\n");
   }
-  if (!_0x2be06c.includes("facebook.com")) {
+  let _0xfacebookInput;
+  try { _0xfacebookInput = new URL(_0x2be06c); } catch { return _0x8fd713("❌ Invalid Facebook link!"); }
+  if (_0xfacebookInput.protocol !== "https:" || !/(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$/i.test(_0xfacebookInput.hostname)) {
     return _0x8fd713("❌ That is not a Facebook link!");
   }
   await _0x8fd713("⏳ *Downloading Facebook video...*");
@@ -123,6 +127,7 @@ module.exports = async _0x2758e0 => {
   } catch (_0x44f57a) {
     return _0x8fd713("❌ Failed to get video URL. The video may be private or unavailable.");
   }
+  try { _0x48bdab.download = assertSafeDownloadUrl(_0x48bdab.download); } catch { return _0x8fd713("❌ Provider returned an unsafe download link."); }
   const _0x13d5a8 = _0x1cf922.botName || _0x465a19.botName || "DIFASI BOT";
   const _0x39d2f4 = "*" + _0x48bdab.title + "*\n━━━━━━━━━━━━━━━━━━━━━\n> _Powered by " + _0x13d5a8 + "_ 🔥";
   try {
@@ -142,6 +147,10 @@ module.exports = async _0x2758e0 => {
       } = await axios.get(_0x48bdab.download, {
         responseType: "arraybuffer",
         timeout: 60000,
+        maxContentLength: 83886080,
+        maxBodyLength: 83886080,
+        maxRedirects: 5,
+        beforeRedirect: options => assertSafeDownloadUrl(options.href),
         headers: {
           "User-Agent": "Mozilla/5.0",
           Referer: "https://www.facebook.com/"
