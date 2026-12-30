@@ -125,12 +125,26 @@ async function installSession(session, { manager, commands, tokenStore, activeSo
   let oldMoved = false;
   let newInstalled = false;
 
+  async function waitForStarted() {
+    const deadline = Date.now() + 20000;
+    while (Date.now() < deadline) {
+      if (isMaster ? activeSockets.get("master") : manager.bots.has(session.botId)) return true;
+      await new Promise(resolve => setTimeout(resolve, 250));
+    }
+    throw new Error("New WhatsApp session was saved but DIFASI did not start it");
+  }
+
   try {
     fs.mkdirSync(parent, { recursive: true });
     fs.cpSync(session.dir, stage, { recursive: true });
     const stagedCreds = JSON.parse(fs.readFileSync(path.join(stage, "creds.json"), "utf8"));
     if (!stagedCreds?.registered || !stagedCreds?.me?.id || stagedCreds.me.id !== creds.me.id) {
       throw new Error("WhatsApp did not provide a complete registered session");
+    }
+    const number = creds.me.id.split(":")[0].split("@")[0];
+    const existingToken = tokenStore.getTokenForPhone(number);
+    if (existingToken && existingToken !== session.token) {
+      throw new Error("This WhatsApp number is already linked to another DIFASI bot token");
     }
 
     if (isMaster) {
@@ -155,11 +169,12 @@ async function installSession(session, { manager, commands, tokenStore, activeSo
     } else {
       await manager.startExistingBot(session.botId);
     }
+    await waitForStarted();
 
-    if (oldMoved) fs.rmSync(backup, { recursive: true, force: true });
-    const number = creds.me.id.split(":")[0].split("@")[0];
-    tokenStore.linkPhone(session.token, number);
+    const linked = tokenStore.linkPhone(session.token, number);
+    if (!linked?.ok) throw new Error("Could not link the WhatsApp number to its DIFASI token");
     tokenStore.setStatus(session.token, "LIVE");
+    if (oldMoved) fs.rmSync(backup, { recursive: true, force: true });
     return { success: true };
   } catch (error) {
     if (newInstalled) {
