@@ -14,7 +14,7 @@
     "@hapi/boom": "^10.0.1",
     "@libsql/client": "^0.14.0",
     "@vitalets/google-translate-api": "^9.2.1",
-    "@whiskeysockets/baileys": "npm:@itsliaaa/baileys@latest",
+    "@whiskeysockets/baileys": "7.2.3",
     "acrcloud": "^1.4.0",
     "adm-zip": "^0.5.16",
     "api-qasim": "^3.2.10",
