@@ -53,6 +53,7 @@ module.exports = async _0x1ca573 => {
     }
     for (let _0x3fe591 = 0; _0x3fe591 < _0x73efc2.length; _0x3fe591++) {
       const _0x1d2499 = _0x73efc2[_0x3fe591];
+      try { _0x1d2499.url = assertSafeDownloadUrl(_0x1d2499.url); } catch { console.warn("[Instagram] Rejected unsafe media URL"); continue; }
       const _0x1e9a67 = /\.(mp4|mov|webm|avi|mkv)$/i.test(_0x1d2499.url) || _0x1d2499.type === "video" || _0x474944.includes("/reel/") || _0x474944.includes("/tv/");
       try {
         if (_0x1e9a67) {
