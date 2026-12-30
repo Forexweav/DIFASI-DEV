@@ -119,7 +119,10 @@ function createDashboardServer({
     }
   });
   _0x56f4f2.get("/code/:sessionId", async (_0x38ad8c, _0x2d0578) => {
-    if (!pairingSessions.get(_0x38ad8c.params.sessionId, _0x38ad8c.get("x-difasi-token"))) {
+    const _0xcodeToken = _0x38ad8c.get("x-difasi-token");
+    const _0xcodeSession = pairingSessions.get(_0x38ad8c.params.sessionId, _0xcodeToken);
+    const _0xcodeOwner = _0xcodeToken && tokenStore.getToken(_0xcodeToken);
+    if (!_0xcodeSession || !_0xcodeOwner || _0xcodeOwner.botId !== _0xcodeSession.botId) {
       return _0x2d0578.status(403).json({ error: "Invalid or expired pairing session" });
     }
     try {
@@ -136,7 +139,10 @@ function createDashboardServer({
     }
   });
   _0x56f4f2.get("/qr/:sessionId", async (_0x33048e, _0x4cab07) => {
-    if (!pairingSessions.get(_0x33048e.params.sessionId, _0x33048e.get("x-difasi-token"))) {
+    const _0xqrToken = _0x33048e.get("x-difasi-token");
+    const _0xqrSession = pairingSessions.get(_0x33048e.params.sessionId, _0xqrToken);
+    const _0xqrOwner = _0xqrToken && tokenStore.getToken(_0xqrToken);
+    if (!_0xqrSession || !_0xqrOwner || _0xqrOwner.botId !== _0xqrSession.botId) {
       return _0x4cab07.status(403).json({ error: "Invalid or expired pairing session" });
     }
     try {
