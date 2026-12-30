@@ -1762,7 +1762,8 @@ module.exports = async (_0x47707d, _0x2899e0, _0x1109a5 = {}) => {
                   senderNum: _0x534435
                 })) {
                   await _0x2899e0[_0x3bf6c9](_0x20ca9e);
-                  continue;
+                  // Continue through the message pipeline so automatic sticker replies
+                  // can still run after a registered sticker command is dispatched.
                 }
               }
             }
